@@ -20,6 +20,6 @@ public class MovementController : MonoBehaviour
 
         movimento = movimento.normalized;
 
-        transform.Translate(movimento * moveSpeed * Time.deltaTime);
+        transform.Translate(movimento * moveSpeed * Time.deltaTime, Space.World);
     }
 }

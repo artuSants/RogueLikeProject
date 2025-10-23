@@ -400,7 +400,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!64 &693045758
 MeshCollider:
@@ -901,7 +901,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShootController
   bulletPrefab: {fileID: 8260732707818852135, guid: 975796455fa43304caa29f28cbb98b3e, type: 3}
   mira: {fileID: 740250313}
-  mainCamera: {fileID: 330585545}
+  fireRate: 2
+  shotForce: 50
+  targetSearchInterval: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
