@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Projetil : MonoBehaviour
 {
-    public float damage = 25f;
+    public float damage = 20f;
     public float speed = 50f;
     public string targetTag = "Enemy";
 

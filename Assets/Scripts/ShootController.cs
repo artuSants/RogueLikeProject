@@ -15,7 +15,7 @@ public class ShootController : MonoBehaviour
     [Header("Configurações da Mira")]
     [Tooltip("Com que frequência (em segundos) o script procura um novo alvo.")]// Procura um novo alvo a cada 1 segundo
     // Variáveis privadas
-    private GameObject nearestEnemy = null;
+    public GameObject nearestEnemy = null; 
     void Start()
     {
         shotInterval = 1f / fireRate;

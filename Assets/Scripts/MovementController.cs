@@ -3,6 +3,8 @@ using UnityEngine;
 public class MovementController : MonoBehaviour
 {
     private float moveSpeed = 20f;
+    private float rotationSpeed = 50f;
+    public ShootController shootController;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,6 +22,17 @@ public class MovementController : MonoBehaviour
 
         movimento = movimento.normalized;
 
+        if (shootController.nearestEnemy == null)
+        {
+            if (movimento.magnitude > 0.1f)
+            {
+                // --- CORREÇÃO 3: Sintaxe da Rotação ---
+                // A sintaxe 'transform.Rotate(...)' estava incorreta.
+                // Usamos LookRotation para mirar na direção e Slerp para suavizar.
+                Quaternion lookRotation = Quaternion.LookRotation(movimento);
+                transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * rotationSpeed);
+            }
+        }
         transform.Translate(movimento * moveSpeed * Time.deltaTime, Space.World);
     }
 }
