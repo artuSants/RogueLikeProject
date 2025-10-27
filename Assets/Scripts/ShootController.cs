@@ -8,36 +8,26 @@ public class ShootController : MonoBehaviour
 
     [Header("Configurações de Tiro")]
     [Tooltip("Quantos tiros por segundo.")]
-    public float fireRate = 2f; // 2 tiros por segundo
-    public float shotForce = 50f;
+    public float fireRate = 2f;
+    private float shotInterval;
+    private float cooldown;
 
     [Header("Configurações da Mira")]
-    [Tooltip("Com que frequência (em segundos) o script procura um novo alvo.")]
-    public float targetSearchInterval = 1f; // Procura um novo alvo a cada 1 segundo
-
-    
-    
+    [Tooltip("Com que frequência (em segundos) o script procura um novo alvo.")]// Procura um novo alvo a cada 1 segundo
     // Variáveis privadas
     private GameObject nearestEnemy = null;
-    private float nextFireTime = 0f;
-    private float searchCountdown;
-
     void Start()
     {
-        // Começa o countdown para a primeira busca
-        searchCountdown = 0f;
+        shotInterval = 1f / fireRate;
     }
 
     void Update()
     {
-        // --- 1. Lógica de Busca de Alvo (Otimizada) ---
-        searchCountdown -= Time.deltaTime;
-        if (searchCountdown <= 0f)
+        if(cooldown > 0f)
         {
-            // Reseta o contador e procura o alvo
-            searchCountdown = targetSearchInterval;
-            UpdateNearestEnemy();
+            cooldown -= Time.deltaTime;
         }
+        UpdateNearestEnemy();
 
         // --- 2. Lógica de Mira e Disparo ---
         if (nearestEnemy != null)
@@ -49,11 +39,11 @@ public class ShootController : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(lookDirection);
 
             // Atira (se o tempo de recarga já passou)
-            if (Time.time > nextFireTime)
+            if (cooldown <= 0f)
             {
                 Disparar();
                 // Define o tempo do próximo tiro
-                nextFireTime = Time.time + (1f / fireRate);
+                cooldown = shotInterval;
             }
         }
     }
@@ -86,16 +76,7 @@ public class ShootController : MonoBehaviour
 
     void Disparar()
     {
-        // (Assumindo que o alvo está na mira, podemos atirar reto)
-        Vector3 direction = (nearestEnemy.transform.position - mira.position).normalized;
-
-        GameObject projetil = Instantiate(bulletPrefab, mira.position, Quaternion.LookRotation(direction));
-
-        Rigidbody rb = projetil.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.AddForce(direction * shotForce, ForceMode.Impulse);
-        }
-        Destroy(projetil, 3f); // Destrói a bala depois de 3 segundos
+        GameObject bullet = Instantiate(bulletPrefab, mira.position, mira.rotation);
+        Destroy(bullet, 5f);
     }
 }

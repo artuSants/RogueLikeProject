@@ -3,8 +3,13 @@ using UnityEngine;
 public class Projetil : MonoBehaviour
 {
     public float damage = 25f;
+    public float speed = 50f;
     public string targetTag = "Enemy";
 
+    void Update()
+    {
+        transform.Translate(Vector3.forward * speed * Time.deltaTime);
+    }
     void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag(targetTag))

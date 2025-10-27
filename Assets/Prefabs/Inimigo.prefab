@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1926680561796839978}
   - component: {fileID: 6443929456425402360}
   - component: {fileID: 7865788100939122096}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Inimigo
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

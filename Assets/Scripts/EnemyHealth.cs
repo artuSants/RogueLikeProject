@@ -11,11 +11,7 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = health;
     }
     public void TakeDamage(float amount)
-    {
-        if (currentHealth <= 0)
-        {
-            return;
-        }
+    {        
         currentHealth -= amount;
         if (currentHealth <= 0)
         {

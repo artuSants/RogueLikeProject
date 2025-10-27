@@ -3,10 +3,10 @@ using UnityEngine.UIElements;
 
 public class EnemyController : MonoBehaviour
 {
-    private Transform target;
+    private Transform target; 
     private float enemySpeed = 5f;
     private float maxSpeed = 30f;
-    private float increase = 0.1f;
+    private float increase = 0.2f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
