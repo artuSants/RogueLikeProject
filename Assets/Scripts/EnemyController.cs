@@ -7,6 +7,7 @@ public class EnemyController : MonoBehaviour
     private float enemySpeed = 5f;
     private float maxSpeed = 30f;
     private float increase = 0.2f;
+    private float damage = 10f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -34,11 +35,23 @@ public class EnemyController : MonoBehaviour
 
         transform.LookAt(target);
 
-        if(enemySpeed < maxSpeed)
+        if (enemySpeed < maxSpeed)
         {
             enemySpeed += increase * Time.deltaTime;
         }
 
         transform.Translate(Vector3.forward * enemySpeed * Time.deltaTime);
+    }
+    void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
+
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(damage);
+            }
+        }
     }
 }
