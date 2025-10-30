@@ -33,24 +33,24 @@ public class PlayerHealth : MonoBehaviour
         {
             Die();
         }
-        // else
-        // {
-        //     StartCoroutine(InvulnerabilityCoroutine());
-        // }
+        else
+        {
+            StartCoroutine(InvulnerabilityCoroutine());
+        }
     }
 
     private void Die()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-    // private IEnumerator InvulnerabilityCoroutine()
-    // {
-    //     isInvulnerable = true;
+    private IEnumerator InvulnerabilityCoroutine()
+    {
+        isInvulnerable = true;
 
 
-    //     yield return new WaitForSeconds(invulnerability);
+        yield return new WaitForSeconds(invulnerability);
 
-    //     isInvulnerable = false;
+        isInvulnerable = false;
 
-    // }
+    }
 }
