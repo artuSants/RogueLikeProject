@@ -56,15 +56,10 @@ public class ScreenWrap : MonoBehaviour
             if(floorPlane.Raycast(ray, out float distance))
             {
                 Vector3 newWorldPos = ray.GetPoint(distance);
-
-                if (rb != null)
-                {
-                    rb.MovePosition(newWorldPos);
-                }
-                else
-                {
-                    transform.position = newWorldPos;
-                }
+                // Apenas defina a posição do transform.
+                // Isso funciona perfeitamente para objetos normais
+                // E também para Rigidbodies cinemáticos (Is Kinematic = true).
+                transform.position = newWorldPos;
             }
             
         }
