@@ -8,8 +8,6 @@ public class PlayerHealth : MonoBehaviour
     public float currentHealth;
 
     public FloatingHealth healthBar;
-    public float invulnerability = 1.5f;
-    private bool isInvulnerable = false;
 
     private void Awake()
     {
@@ -23,34 +21,16 @@ public class PlayerHealth : MonoBehaviour
     }
     public void TakeDamage(float amount)
     {
-        if (isInvulnerable)
-        {
-            return;
-        }
         currentHealth -= amount;
         healthBar.UpdateHealthBar(currentHealth, health);
         if (currentHealth <= 0)
         {
             Die();
         }
-        else
-        {
-            StartCoroutine(InvulnerabilityCoroutine());
-        }
     }
 
     private void Die()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-    private IEnumerator InvulnerabilityCoroutine()
-    {
-        isInvulnerable = true;
-
-
-        yield return new WaitForSeconds(invulnerability);
-
-        isInvulnerable = false;
-
-    }
+    }    
 }
