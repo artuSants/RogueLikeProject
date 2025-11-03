@@ -8,13 +8,12 @@ public class ShootController : MonoBehaviour
 
     [Header("Configurações de Tiro")]
     [Tooltip("Quantos tiros por segundo.")]
-    public float fireRate = 2f;
+    private float fireRate = 0.5f;
     private float shotInterval;
     private float cooldown;
 
     [Header("Configurações da Mira")]
-    [Tooltip("Com que frequência (em segundos) o script procura um novo alvo.")]// Procura um novo alvo a cada 1 segundo
-    // Variáveis privadas
+    public float atkRange = 15f;
     public GameObject nearestEnemy = null; 
     void Start()
     {
@@ -70,13 +69,25 @@ public class ShootController : MonoBehaviour
             }
         }
 
-        // Define o alvo principal
-        nearestEnemy = tempNearest;
+        // Range
+        if(tempNearest != null && nearestDistance <= atkRange)
+        {
+            nearestEnemy = tempNearest;
+        }
+        else
+        {
+            nearestEnemy = null;
+        }
     }
 
     void Disparar()
     {
         GameObject bullet = Instantiate(bulletPrefab, mira.position, mira.rotation);
         Destroy(bullet, 5f);
+    }
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, atkRange);
     }
 }

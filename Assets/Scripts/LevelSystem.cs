@@ -103,7 +103,7 @@ public class LevelSystem : MonoBehaviour
 
         if (levelText != null)
         {
-            levelText.text = "Nível " + level;
+            levelText.text = "Lvl: " + level;
         }
     }
 }

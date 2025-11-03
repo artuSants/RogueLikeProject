@@ -10,11 +10,19 @@ public class Projetil : MonoBehaviour
     {
         transform.Translate(Vector3.forward * speed * Time.deltaTime);
     }
+    void OnTriggerEnter(Collider other)
+    {
+        HandleHit(other.gameObject);
+    }
     void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag(targetTag))
+        HandleHit(collision.gameObject);
+    }
+    void HandleHit(GameObject hitObject)
+    {
+        if (hitObject.CompareTag(targetTag))
         {
-            EnemyHealth enemyHealth = collision.gameObject.GetComponent<EnemyHealth>();
+            EnemyHealth enemyHealth = hitObject.gameObject.GetComponent<EnemyHealth>();
 
             if (enemyHealth != null)
             {

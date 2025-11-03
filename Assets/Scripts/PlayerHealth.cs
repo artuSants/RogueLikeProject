@@ -7,7 +7,7 @@ public class PlayerHealth : MonoBehaviour
     private float health = 30f;
     public float currentHealth;
 
-    public FloatingHealth healthBar;
+    private FloatingHealth healthBar;
 
     private void Awake()
     {
@@ -21,6 +21,7 @@ public class PlayerHealth : MonoBehaviour
     }
     public void TakeDamage(float amount)
     {
+        Debug.Log($"PlayerHealth.TakeDamage called with {amount}");
         currentHealth -= amount;
         healthBar.UpdateHealthBar(currentHealth, health);
         if (currentHealth <= 0)
@@ -32,5 +33,5 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }    
+    }
 }
