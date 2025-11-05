@@ -4,10 +4,10 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
-    private float health = 30f;
+    public float health = 30f;
     public float currentHealth;
 
-    private FloatingHealth healthBar;
+    public FloatingHealth healthBar;
 
     private void Awake()
     {

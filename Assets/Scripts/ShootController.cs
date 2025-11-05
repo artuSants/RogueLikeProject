@@ -8,7 +8,7 @@ public class ShootController : MonoBehaviour
 
     [Header("Configurações de Tiro")]
     [Tooltip("Quantos tiros por segundo.")]
-    private float fireRate = 0.5f;
+    public float fireRate = 0.5f;
     private float shotInterval;
     private float cooldown;
 

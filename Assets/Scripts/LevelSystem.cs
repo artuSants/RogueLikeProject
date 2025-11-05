@@ -83,9 +83,9 @@ public class LevelSystem : MonoBehaviour
 
         // Feedback
         Debug.Log($"LEVEL UP! Nível atual: {level}. Próximo nível em {expToNextLevel} EXP.");
-        
+
         // (Opcional) Chame aqui sua lógica de "escolher upgrade"
-        // ShowUpgradeScreen();
+        UpgradeManager.Instance.ShowUpgradeScreen();
     }
 
     /// <summary>
