@@ -15,4 +15,4 @@ MonoBehaviour:
   type: 5
   upgradeName: Exp Up
   description: Increase Exp Gained
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 07ab1282f55677140bbb8ab32d1c788a, type: 3}

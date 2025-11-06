@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic; // Para usar Listas
-using System.Linq; // Para usar 'OrderBy' para aleatorizar
+using System.Linq;
+using Unity.VisualScripting.Antlr3.Runtime.Misc; // Para usar 'OrderBy' para aleatorizar
 
 public class UpgradeManager : MonoBehaviour
 {
@@ -12,6 +13,7 @@ public class UpgradeManager : MonoBehaviour
     public ShootController shootController; // Arraste seu Jogador (com o script)
     public MovementController movementController; // Arraste seu Jogador
     public PlayerHealth playerHealth; // Arraste seu Jogador
+    public StatsManager statsManager;
     // Adicione referências para outros scripts que as melhorias modificarão
 
     [Header("Referências da UI")]
@@ -171,7 +173,7 @@ public class UpgradeManager : MonoBehaviour
         {
             case UpgradeType.IncreaseMoveSpeed:
                 // Você precisará expor 'moveSpeed' no seu MovementController
-                // movementController.moveSpeed += 2f; 
+                movementController.moveSpeed += 2f; 
                 break;
                 
             case UpgradeType.IncreaseFireRate:
@@ -181,7 +183,7 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.IncreaseDamage:
                 // Você precisará expor 'damage' no seu Projetil
                 // (Isso é mais complexo, pode exigir um script 'StatsManager')
-                // shootController.bulletPrefab.GetComponent<Projetil>().damage += 5f; // Cuidado aqui!
+                shootController.bulletPrefab.GetComponent<Projetil>().damage += 5f; // Cuidado aqui!
                 break;
                 
             case UpgradeType.IncreaseHealth:
@@ -196,7 +198,7 @@ public class UpgradeManager : MonoBehaviour
                 
             case UpgradeType.IncreaseExpGain:
                 // Você precisará adicionar um multiplicador no LevelSystem
-                // LevelSystem.Instance.expMultiplier += 0.1f;
+                LevelSystem.Instance.expGainMultiplier += 0.1f;
                 break;
         }
     }

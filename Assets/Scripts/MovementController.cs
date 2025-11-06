@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class MovementController : MonoBehaviour
 {
-    private float moveSpeed = 20f;
+    public float moveSpeed = 20f;
     private float rotationSpeed = 50f;
     public ShootController shootController;
 

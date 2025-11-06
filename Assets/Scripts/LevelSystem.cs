@@ -11,6 +11,7 @@ public class LevelSystem : MonoBehaviour
 
     [Header("Configurações de Nível")]
     public int level = 1;
+    public float expGainMultiplier = 1f; // Multiplicador de EXP (pode ser usado para bônus)
     public float currentExp = 0f;
     public float expToNextLevel = 100f;
     
@@ -20,9 +21,10 @@ public class LevelSystem : MonoBehaviour
     [Header("Referências da UI")]
     [Tooltip("Arraste sua Barra de EXP (Slider) para cá.")]
     public Slider expBar;
-    
+
     [Tooltip("Arraste seu Texto de Nível (TextMeshPro) para cá.")]
     public TextMeshProUGUI levelText;
+    
 
     // --- Setup do Singleton ---
     void Awake()
@@ -50,7 +52,7 @@ public class LevelSystem : MonoBehaviour
     public void GainExp(float amount)
     {
         // Adiciona a EXP
-        currentExp += amount;
+        currentExp += amount * expGainMultiplier;
         Debug.Log($"Ganhou {amount} EXP. Total: {currentExp} / {expToNextLevel}");
 
         // --- A Lógica de Level Up ---
