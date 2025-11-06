@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Projetil : MonoBehaviour
 {
-    public float damage = 20f;
     public float speed = 50f;
     public string targetTag = "Enemy";
 
@@ -26,7 +25,7 @@ public class Projetil : MonoBehaviour
 
             if (enemyHealth != null)
             {
-                enemyHealth.TakeDamage(damage);
+                enemyHealth.TakeDamage(StatsManager.Instance.bDamage);
             }
         }
         Destroy(gameObject);

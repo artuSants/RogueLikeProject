@@ -1994,10 +1994,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8362f35d0d430e04aa019dc19a70c51b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
-  shootController: {fileID: 6732396162797249529}
-  movementController: {fileID: 6732396162797249525}
   playerHealth: {fileID: 6732396162797249534}
-  statsManager: {fileID: 0}
   upgradePanel: {fileID: 98436385}
   optionCard1: {fileID: 1996897426}
   optionCard2: {fileID: 822648343}
@@ -2278,6 +2275,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
   bDamage: 20
+  fireRate: 0.5
+  atkRange: 15
+  health: 50
+  currentHealth: 0
+  moveSpeed: 30
 --- !u!1001 &1480268173
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3206,6 +3208,8 @@ MonoBehaviour:
   player: {fileID: 6732396162797249520}
   chunkPrefabs:
   - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
+  - {fileID: 7463463963615974158, guid: 813a2e5d6ab1e1546a185072f74f74f4, type: 3}
+  - {fileID: 7463463963615974158, guid: 3158ea06341a80044a6e8e67f5802b48, type: 3}
   chunkSize: 30
   loadRadius: 2
 --- !u!1 &2135767561
@@ -3322,12 +3326,24 @@ PrefabInstance:
     m_TransformParent: {fileID: 814970850}
     m_Modifications:
     - target: {fileID: 1039083715226562523, guid: 197591381e5d7364fa76eb30fb48e13b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1039083715226562523, guid: 197591381e5d7364fa76eb30fb48e13b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1039083715226562523, guid: 197591381e5d7364fa76eb30fb48e13b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1039083715226562523, guid: 197591381e5d7364fa76eb30fb48e13b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.162
       objectReference: {fileID: 0}
     - target: {fileID: 1039083715226562523, guid: 197591381e5d7364fa76eb30fb48e13b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.162
       objectReference: {fileID: 0}
     - target: {fileID: 1039083715226562523, guid: 197591381e5d7364fa76eb30fb48e13b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3412,7 +3428,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dad57736452812e439a4b9a26ad99944, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementController
-  moveSpeed: 20
   shootController: {fileID: 6732396162797249529}
 --- !u!114 &6732396162797249529
 MonoBehaviour:
@@ -3428,8 +3443,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShootController
   bulletPrefab: {fileID: 8260732707818852135, guid: 975796455fa43304caa29f28cbb98b3e, type: 3}
   mira: {fileID: 740250313}
-  fireRate: 2
-  atkRange: 15
   nearestEnemy: {fileID: 0}
 --- !u!114 &6732396162797249533
 MonoBehaviour:
@@ -3462,8 +3475,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27697edabb896824b91bbd1d4022aa67, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  health: 30
-  currentHealth: 0
   healthBar: {fileID: 0}
 --- !u!54 &6732396162797249538
 Rigidbody:

@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class MovementController : MonoBehaviour
 {
-    public float moveSpeed = 20f;
     private float rotationSpeed = 50f;
     public ShootController shootController;
 
@@ -18,7 +17,7 @@ public class MovementController : MonoBehaviour
         float vMove = Input.GetAxisRaw("Vertical");
         float hMove = Input.GetAxisRaw("Horizontal");
 
-        Vector3 movimento = (Vector3.forward * moveSpeed * vMove) + (Vector3.right * moveSpeed * hMove);
+        Vector3 movimento = (Vector3.forward * StatsManager.Instance.moveSpeed * vMove) + (Vector3.right * StatsManager.Instance.moveSpeed * hMove);
 
         movimento = movimento.normalized;
 
@@ -33,6 +32,6 @@ public class MovementController : MonoBehaviour
                 transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * rotationSpeed);
             }
         }
-        transform.Translate(movimento * moveSpeed * Time.deltaTime, Space.World);
+        transform.Translate(movimento * StatsManager.Instance.moveSpeed * Time.deltaTime, Space.World);
     }
 }

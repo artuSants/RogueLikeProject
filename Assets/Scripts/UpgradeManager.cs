@@ -10,11 +10,7 @@ public class UpgradeManager : MonoBehaviour
     public static UpgradeManager Instance;
 
     [Header("Referências dos Componentes")]
-    public ShootController shootController; // Arraste seu Jogador (com o script)
-    public MovementController movementController; // Arraste seu Jogador
-    public PlayerHealth playerHealth; // Arraste seu Jogador
-    public StatsManager statsManager;
-    // Adicione referências para outros scripts que as melhorias modificarão
+    public PlayerHealth playerHealth;
 
     [Header("Referências da UI")]
     public GameObject upgradePanel; // Arraste seu UpgradePanel
@@ -173,32 +169,32 @@ public class UpgradeManager : MonoBehaviour
         {
             case UpgradeType.IncreaseMoveSpeed:
                 // Você precisará expor 'moveSpeed' no seu MovementController
-                movementController.moveSpeed += 2f; 
+                StatsManager.Instance.moveSpeed += 2f; 
                 break;
                 
             case UpgradeType.IncreaseFireRate:
-                shootController.fireRate += 0.5f; // Aumenta 0.5 tiros/seg
+                StatsManager.Instance.fireRate += 0.5f; // Aumenta 0.5 tiros/seg
                 break;
                 
             case UpgradeType.IncreaseDamage:
                 // Você precisará expor 'damage' no seu Projetil
                 // (Isso é mais complexo, pode exigir um script 'StatsManager')
-                shootController.bulletPrefab.GetComponent<Projetil>().damage += 5f; // Cuidado aqui!
+                StatsManager.Instance.bDamage += 1f; // Cuidado aqui!
                 break;
                 
             case UpgradeType.IncreaseHealth:
-                playerHealth.health += 20f; // Aumenta a vida máxima
-                playerHealth.currentHealth += 20f; // Cura o jogador
-                playerHealth.healthBar.UpdateHealthBar(playerHealth.currentHealth, playerHealth.health);
+                StatsManager.Instance.health += 20f; // Aumenta a vida máxima
+                StatsManager.Instance.currentHealth += 20f; // Cura o jogador
+                playerHealth.healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.health);
                 break;
                 
             case UpgradeType.IncreaseRange:
-                shootController.atkRange += 2f; // Aumenta o alcance
+                StatsManager.Instance.atkRange += 2f; // Aumenta o alcance
                 break;
                 
             case UpgradeType.IncreaseExpGain:
                 // Você precisará adicionar um multiplicador no LevelSystem
-                LevelSystem.Instance.expGainMultiplier += 0.1f;
+                LevelSystem.Instance.expGainMultiplier += 0.5f;
                 break;
         }
     }

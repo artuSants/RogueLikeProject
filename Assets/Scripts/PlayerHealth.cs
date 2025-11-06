@@ -4,9 +4,6 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public float health = 30f;
-    public float currentHealth;
-
     public FloatingHealth healthBar;
 
     private void Awake()
@@ -16,15 +13,15 @@ public class PlayerHealth : MonoBehaviour
     }
     void Start()
     {
-        currentHealth = health;
-        healthBar.UpdateHealthBar(currentHealth, health);
+        StatsManager.Instance.currentHealth = StatsManager.Instance.health;
+        healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.health);
     }
     public void TakeDamage(float amount)
     {
         Debug.Log($"PlayerHealth.TakeDamage called with {amount}");
-        currentHealth -= amount;
-        healthBar.UpdateHealthBar(currentHealth, health);
-        if (currentHealth <= 0)
+        StatsManager.Instance.currentHealth -= amount;
+        healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.health);
+        if (StatsManager.Instance.currentHealth <= 0)
         {
             Die();
         }

@@ -2,7 +2,26 @@ using UnityEngine;
 
 public class StatsManager : MonoBehaviour
 {
-    public float bDamage = 20f;
+    public static StatsManager Instance;
+    [Header("Stats do Tiro")]
+    public float bDamage = 20f;    
+    public float fireRate = 1f;
+    public float atkRange = 30f;
 
-    
+    [Header("Stats do Jogador")]
+    public float health = 100f;
+    public float currentHealth;
+    public float moveSpeed = 30f;
+
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject); // Garante que só exista um LevelSystem
+        }
+    }
 }
