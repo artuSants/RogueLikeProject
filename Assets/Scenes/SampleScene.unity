@@ -351,8 +351,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 98436385}
   m_CullTransparentMesh: 1
-<<<<<<< Updated upstream
-=======
 --- !u!1 &130058048
 GameObject:
   m_ObjectHideFlags: 0
@@ -535,7 +533,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   bulletPrefab: {fileID: 8260732707818852135, guid: 975796455fa43304caa29f28cbb98b3e, type: 3}
   initialPoolSize: 50
->>>>>>> Stashed changes
 --- !u!1 &185234695
 GameObject:
   m_ObjectHideFlags: 0
@@ -1165,8 +1162,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
-<<<<<<< Updated upstream
-=======
 --- !u!1 &424617558
 GameObject:
   m_ObjectHideFlags: 0
@@ -1354,7 +1349,6 @@ RectTransform:
   m_AnchoredPosition: {x: -8.7, y: 48.9}
   m_SizeDelta: {x: 200, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
->>>>>>> Stashed changes
 --- !u!1 &519760909
 GameObject:
   m_ObjectHideFlags: 0
@@ -2823,17 +2817,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7433fb1497944641aebeb422143ebad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseSystem
-<<<<<<< Updated upstream
-=======
   pauseScreen: {fileID: 2103779757}
   healthText: {fileID: 1602734503}
-  damageText: {fileID: 1132442860}
+  damageText: {fileID: 0}
   rangeText: {fileID: 130058051}
   atkSpeedText: {fileID: 1968890701}
   moveSpeedText: {fileID: 1882032438}
   bulletAmountText: {fileID: 1736087960}
   expText: {fileID: 486215690}
->>>>>>> Stashed changes
 --- !u!4 &1350599982
 Transform:
   m_ObjectHideFlags: 0
@@ -2892,18 +2883,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c1e0fb30cc35c1b49b7173029052fb4f, type: 3}
   m_Name: 
-<<<<<<< Updated upstream
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
-  bDamage: 20
-  fireRate: 0.5
-  atkRange: 15
-  health: 50
-  currentHealth: 0
-  moveSpeed: 30
-=======
-  m_EditorClassIdentifier: Assembly-CSharp::TimerController
   timerText: {fileID: 792073729}
->>>>>>> Stashed changes
 --- !u!1001 &1480268173
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3451,8 +3432,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1566080642}
   m_CullTransparentMesh: 1
-<<<<<<< Updated upstream
-=======
 --- !u!1 &1602734500
 GameObject:
   m_ObjectHideFlags: 0
@@ -3725,7 +3704,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1736087958}
   m_CullTransparentMesh: 1
->>>>>>> Stashed changes
 --- !u!1 &1796686624
 GameObject:
   m_ObjectHideFlags: 0
@@ -3801,8 +3779,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1796686624}
   m_CullTransparentMesh: 1
-<<<<<<< Updated upstream
-=======
 --- !u!1 &1882032435
 GameObject:
   m_ObjectHideFlags: 0
@@ -3968,7 +3944,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfa5dc607867d934d9194f32cbeea0fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOver
-  gameOverScreen: {fileID: 1207170908}
 --- !u!4 &1964549233
 Transform:
   m_ObjectHideFlags: 0
@@ -4120,7 +4095,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
->>>>>>> Stashed changes
 --- !u!1 &1996897424
 GameObject:
   m_ObjectHideFlags: 0
@@ -4472,8 +4446,6 @@ MonoBehaviour:
   - {fileID: 7463463963615974158, guid: 3158ea06341a80044a6e8e67f5802b48, type: 3}
   chunkSize: 30
   loadRadius: 2
-<<<<<<< Updated upstream
-=======
 --- !u!1 &2103779757
 GameObject:
   m_ObjectHideFlags: 0
@@ -4491,7 +4463,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2103779758
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4504,9 +4476,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1480268174}
   - {fileID: 1602734501}
-  - {fileID: 1132442858}
   - {fileID: 130058049}
   - {fileID: 1968890699}
   - {fileID: 1882032436}
@@ -4557,7 +4527,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2103779757}
   m_CullTransparentMesh: 1
->>>>>>> Stashed changes
 --- !u!1 &2135767561
 GameObject:
   m_ObjectHideFlags: 0
@@ -4657,6 +4626,7 @@ RectTransform:
   - {fileID: 1490699996}
   - {fileID: 1480268174}
   - {fileID: 98436386}
+  - {fileID: 2103779758}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4839,10 +4809,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 814970850}
   - {fileID: 2135767565}
-<<<<<<< Updated upstream
-  - {fileID: 2035758786}
-  - {fileID: 1065813261}
-  - {fileID: 1350599982}
-=======
   - {fileID: 1998994628}
->>>>>>> Stashed changes
