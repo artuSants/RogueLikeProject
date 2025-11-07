@@ -204,9 +204,9 @@ public class UpgradeManager : MonoBehaviour
                 break;
                 
             case UpgradeType.IncreaseHealth:
-                StatsManager.Instance.health += 20f; // Aumenta a vida máxima
+                StatsManager.Instance.maxHealth += 20f; // Aumenta a vida máxima
                 StatsManager.Instance.currentHealth += 20f; // Cura o jogador
-                playerHealth.healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.health);
+                playerHealth.healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
                 break;
                 
             case UpgradeType.IncreaseRange:

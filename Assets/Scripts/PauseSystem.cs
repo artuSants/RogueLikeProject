@@ -1,10 +1,9 @@
 using UnityEngine;
+using TMPro;
 
 public class PauseSystem : MonoBehaviour
 {
     public static PauseSystem Instance;
-<<<<<<< Updated upstream
-=======
     public GameObject pauseScreen;
 
     public TextMeshProUGUI healthText;
@@ -14,7 +13,6 @@ public class PauseSystem : MonoBehaviour
     public TextMeshProUGUI moveSpeedText;
     public TextMeshProUGUI bulletAmountText;
     public TextMeshProUGUI expText;
->>>>>>> Stashed changes
 
     private bool isPaused = false;
 
@@ -46,8 +44,6 @@ public class PauseSystem : MonoBehaviour
             // Aqui você pode desativar o menu de pausa, se tiver um
         }
     }
-<<<<<<< Updated upstream
-=======
     void UpdateStatusUI()
     {
         healthText.text = $"HP: {StatsManager.Instance.currentHealth} / {StatsManager.Instance.maxHealth}";
@@ -58,5 +54,4 @@ public class PauseSystem : MonoBehaviour
         bulletAmountText.text = $"Bullet Amount: {StatsManager.Instance.bulletAmount}";
         expText.text = $"EXP: x{LevelSystem.Instance.expGainMultiplier}";
     }
->>>>>>> Stashed changes
 }

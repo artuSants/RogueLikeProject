@@ -11,7 +11,7 @@ public class StatsManager : MonoBehaviour
     public float angleSpacing = 6f;
 
     [Header("Stats do Jogador")]
-    public float health = 100f;
+    public float maxHealth = 50f;
     public float currentHealth;
     public float moveSpeed = 30f;
 
