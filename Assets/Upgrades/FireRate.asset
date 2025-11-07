@@ -15,4 +15,4 @@ MonoBehaviour:
   type: 1
   upgradeName: Fire Rate Up
   description: Increase Fire Rate
-  icon: {fileID: 21300000, guid: e106eaed32dc2064bb6da4dbced5ab7f, type: 3}
+  icon: {fileID: 21300000, guid: 3f8becaad7d7a7f4b9161217541f34f1, type: 3}

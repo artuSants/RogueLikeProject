@@ -14,9 +14,9 @@ GameObject:
   - component: {fileID: 9120743699985655059}
   - component: {fileID: 1169452313591292465}
   - component: {fileID: -4159051988205746665}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Bullet
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -152,5 +152,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b91657335e0731b478668e127e6a8075, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projetil
-  damage: 25
+  speed: 50
   targetTag: Enemy

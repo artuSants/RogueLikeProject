@@ -8,8 +8,8 @@ public enum UpgradeType
     IncreaseDamage,
     IncreaseHealth,
     IncreaseRange,
-    // Adicione sua 6ª melhoria aqui
-    IncreaseExpGain 
+    IncreaseExpGain,
+    IncreaseBulletAmount
 }
 
 // Isso cria um novo item no menu "Create > Upgrades > New Upgrade"

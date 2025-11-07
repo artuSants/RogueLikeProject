@@ -15,4 +15,4 @@ MonoBehaviour:
   type: 4
   upgradeName: Range Up
   description: Increase Range
-  icon: {fileID: 21300000, guid: f43595c3ea5eca343b9388561420a1e6, type: 3}
+  icon: {fileID: 21300000, guid: 226958e9ae6752842994245e712a17d6, type: 3}
