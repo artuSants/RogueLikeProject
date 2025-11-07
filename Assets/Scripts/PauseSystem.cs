@@ -35,13 +35,14 @@ public class PauseSystem : MonoBehaviour
 
         if (isPaused)
         {
-            Time.timeScale = 0f; // Pausa o jogo
-            // Aqui você pode ativar o menu de pausa, se tiver um
+            Time.timeScale = 0f;
+            pauseScreen.SetActive(true);
+            UpdateStatusUI();
         }
         else
         {
-            Time.timeScale = 1f; // Retoma o jogo
-            // Aqui você pode desativar o menu de pausa, se tiver um
+            Time.timeScale = 1f;
+            pauseScreen.SetActive(false);
         }
     }
     void UpdateStatusUI()

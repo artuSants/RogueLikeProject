@@ -29,6 +29,6 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        GameOver.Instance.ShowGameOverScreen();
     }
 }
