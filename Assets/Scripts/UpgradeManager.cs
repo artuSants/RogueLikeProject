@@ -179,13 +179,13 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.IncreaseDamage:
                 // Você precisará expor 'damage' no seu Projetil
                 // (Isso é mais complexo, pode exigir um script 'StatsManager')
-                StatsManager.Instance.bDamage += 1f; // Cuidado aqui!
+                StatsManager.Instance.bDamage += 10f; // Cuidado aqui!
                 break;
                 
             case UpgradeType.IncreaseHealth:
-                StatsManager.Instance.health += 20f; // Aumenta a vida máxima
+                StatsManager.Instance.maxHealth += 20f; // Aumenta a vida máxima
                 StatsManager.Instance.currentHealth += 20f; // Cura o jogador
-                playerHealth.healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.health);
+                playerHealth.healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
                 break;
                 
             case UpgradeType.IncreaseRange:

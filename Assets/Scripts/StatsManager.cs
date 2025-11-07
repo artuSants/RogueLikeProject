@@ -9,9 +9,9 @@ public class StatsManager : MonoBehaviour
     public float atkRange = 30f;
 
     [Header("Stats do Jogador")]
-    public float health = 100f;
+    public float maxHealth = 50f;
     public float currentHealth;
-    public float moveSpeed = 30f;
+    public float moveSpeed = 20f;
 
     void Awake()
     {
