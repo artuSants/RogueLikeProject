@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-
+// Esse script não será utilizado no projeto final, mas serve como exemplo de como fazer o "screen wrap".
 public class ScreenWrap : MonoBehaviour
 {
     public Camera mainCamera;
