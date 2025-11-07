@@ -4,10 +4,8 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
-    private float health = 30f;
-    public float currentHealth;
-
-    private FloatingHealth healthBar;
+    public FloatingHealth healthBar;
+    public GameOver gameOver;
 
     private void Awake()
     {
@@ -16,15 +14,19 @@ public class PlayerHealth : MonoBehaviour
     }
     void Start()
     {
-        currentHealth = health;
-        healthBar.UpdateHealthBar(currentHealth, health);
+        if (gameOver == null)
+        {
+            gameOver = FindFirstObjectByType<GameOver>();
+        }
+        StatsManager.Instance.currentHealth = StatsManager.Instance.maxHealth;
+        healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
     }
     public void TakeDamage(float amount)
     {
         Debug.Log($"PlayerHealth.TakeDamage called with {amount}");
-        currentHealth -= amount;
-        healthBar.UpdateHealthBar(currentHealth, health);
-        if (currentHealth <= 0)
+        StatsManager.Instance.currentHealth -= amount;
+        healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
+        if (StatsManager.Instance.currentHealth <= 0)
         {
             Die();
         }
@@ -32,6 +34,6 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        gameOver.GameOverScreen();
     }
 }

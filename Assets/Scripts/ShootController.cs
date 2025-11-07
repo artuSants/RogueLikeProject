@@ -8,16 +8,14 @@ public class ShootController : MonoBehaviour
 
     [Header("Configurações de Tiro")]
     [Tooltip("Quantos tiros por segundo.")]
-    private float fireRate = 0.5f;
     private float shotInterval;
     private float cooldown;
 
     [Header("Configurações da Mira")]
-    public float atkRange = 15f;
     public GameObject nearestEnemy = null; 
     void Start()
     {
-        shotInterval = 1f / fireRate;
+        shotInterval = 1f / StatsManager.Instance.fireRate;
     }
 
     void Update()
@@ -70,7 +68,7 @@ public class ShootController : MonoBehaviour
         }
 
         // Range
-        if(tempNearest != null && nearestDistance <= atkRange)
+        if(tempNearest != null && nearestDistance <= StatsManager.Instance.atkRange)
         {
             nearestEnemy = tempNearest;
         }
@@ -87,7 +85,16 @@ public class ShootController : MonoBehaviour
     }
     void OnDrawGizmosSelected()
     {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, atkRange);
+        
+        
+        StatsManager stats = GetComponent<StatsManager>();
+
+        
+        if (stats != null)
+        {
+            
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, stats.atkRange);
+        }
     }
 }
