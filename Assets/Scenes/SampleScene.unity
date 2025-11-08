@@ -5430,6 +5430,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   healthBar: {fileID: 0}
+  gameOver: {fileID: 0}
 --- !u!54 &6732396162797249538
 Rigidbody:
   m_ObjectHideFlags: 0
