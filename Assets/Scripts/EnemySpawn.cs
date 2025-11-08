@@ -6,7 +6,7 @@ public class EnemySpawn : MonoBehaviour
     [Header("Referências")]
     public GameObject enemyPrefab;
     public Camera mainCamera;
-    public Transform enemyContainer; // Opcional: para organizar a cena
+    
 
     [Header("Configurações de Spawn (Iniciais)")]
     [Tooltip("Altura Y onde os inimigos vão spawnar.")]
@@ -35,19 +35,7 @@ public class EnemySpawn : MonoBehaviour
     {
         if (mainCamera == null) {
             mainCamera = Camera.main;
-        }
-
-        // Lógica para encontrar ou criar o container de inimigos
-        if (enemyContainer == null)
-        {
-            GameObject containerObj = GameObject.Find("[EnemyContainer]");
-            if (containerObj == null)
-            {
-                containerObj = new GameObject("[EnemyContainer]");
-            }
-            enemyContainer = containerObj.transform;
-        }
-        
+        }        
         StartCoroutine(SpawnLoop());
     }
     
@@ -85,9 +73,12 @@ public class EnemySpawn : MonoBehaviour
                 for (int i = 0; i < currentAmount; i++)
                 {
                     Vector3 spawnPos = GetOffScreenSpawnPosition();
-                    
-                    // Spawna o inimigo como filho do 'enemyContainer'
-                    Instantiate(enemyPrefab, spawnPos, Quaternion.identity, enemyContainer);
+
+                    GameObject enemy = EnemyPool.Instance.GetEnemy(enemyPrefab);
+                    if (enemy == null) continue;
+
+                    enemy.transform.position = spawnPos;
+                    enemy.transform.rotation = Quaternion.identity;
                 }
             }
         }

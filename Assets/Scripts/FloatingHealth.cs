@@ -4,10 +4,13 @@ public class FloatingHealth : MonoBehaviour
 {
     public Slider slider;
     private Camera mainCamera;
-    public Transform target;
-    void Update()
+    void Start()
     {
         mainCamera = Camera.main;
+    }
+    void LateUpdate()
+    {
+        
         transform.rotation = mainCamera.transform.rotation;
     }
     public void UpdateHealthBar(float current, float max)

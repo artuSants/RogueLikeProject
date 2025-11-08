@@ -14,10 +14,6 @@ public class PlayerHealth : MonoBehaviour
     }
     void Start()
     {
-        if (gameOver == null)
-        {
-            gameOver = FindFirstObjectByType<GameOver>();
-        }
         StatsManager.Instance.currentHealth = StatsManager.Instance.maxHealth;
         healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
     }
@@ -34,6 +30,6 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
-        gameOver.GameOverScreen();
+        GameOver.Instance.ShowGameOverScreen();
     }
 }

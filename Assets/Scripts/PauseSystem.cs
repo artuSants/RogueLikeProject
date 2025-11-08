@@ -11,6 +11,7 @@ public class PauseSystem : MonoBehaviour
     public TextMeshProUGUI rangeText;
     public TextMeshProUGUI atkSpeedText;
     public TextMeshProUGUI moveSpeedText;
+    public TextMeshProUGUI bulletAmountText;
     public TextMeshProUGUI expText;
 
     private bool isPaused = false;
@@ -38,16 +39,14 @@ public class PauseSystem : MonoBehaviour
 
         if (isPaused)
         {
-            Time.timeScale = 0f; // Pausa o jogo
-            UpdateStatusUI();
+            Time.timeScale = 0f;
             pauseScreen.SetActive(true);
-            // Aqui você pode ativar o menu de pausa, se tiver um
+            UpdateStatusUI();
         }
         else
         {
-            Time.timeScale = 1f; // Retoma o jogo
+            Time.timeScale = 1f;
             pauseScreen.SetActive(false);
-            // Aqui você pode desativar o menu de pausa, se tiver um
         }
     }
     void UpdateStatusUI()
@@ -57,6 +56,7 @@ public class PauseSystem : MonoBehaviour
         rangeText.text = $"Range: {StatsManager.Instance.atkRange}";
         atkSpeedText.text = $"Atk Speed: {StatsManager.Instance.fireRate}";
         moveSpeedText.text = $"Move Speed: {StatsManager.Instance.moveSpeed}";
+        bulletAmountText.text = $"Bullet Amount: {StatsManager.Instance.bulletAmount}";
         expText.text = $"EXP: x{LevelSystem.Instance.expGainMultiplier}";
     }
 }

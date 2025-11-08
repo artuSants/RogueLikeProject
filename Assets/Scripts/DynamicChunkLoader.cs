@@ -15,7 +15,7 @@ public class DynamicChunkLoader : MonoBehaviour
     public float chunkSize = 90f; // <-- MUITO IMPORTANTE: Deve ser o tamanho do seu Terrain
     
     [Tooltip("O 'raio de visão' em chunks. 1 = 3x3, 2 = 5x5, 3 = 7x7.")]
-    public int loadRadius = 2; // 2 resulta em um grid de 5x5
+    public int loadRadius = 1; // 2 resulta em um grid de 5x5
 
     // --- Variáveis Privadas ---
     private Transform chunkContainer;

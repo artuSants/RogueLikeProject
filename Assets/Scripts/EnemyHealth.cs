@@ -31,7 +31,5 @@ public class EnemyHealth : MonoBehaviour
     private void Die()
     {
         LevelSystem.Instance.GainExp(expOnDeath);
-
-        Destroy(gameObject);
     }
 }

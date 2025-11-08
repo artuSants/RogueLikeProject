@@ -3,19 +3,20 @@ using UnityEngine.SceneManagement;
 
 public class GameOver : MonoBehaviour
 {
+    public static GameOver Instance;
     public GameObject gameOverScreen;
-    void Start()
+    void Awake()
     {
-        gameOverScreen.SetActive(false);
+        Instance = this;
     }
-    public void GameOverScreen()
+    public void ShowGameOverScreen()
     {
         gameOverScreen.SetActive(true);
         Time.timeScale = 0f;
     }
     public void RestartGame()
     {
-        Time.timeScale = 1f;
+        Time.timeScale = 1f; 
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

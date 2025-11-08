@@ -70,8 +70,29 @@ public class UpgradeManager : MonoBehaviour
     private List<ScriptableUpgrade> GetRandomUpgrades(int count)
     {
         // Cria uma cópia da lista
-        List<ScriptableUpgrade> availableUpgrades = new List<ScriptableUpgrade>(allUpgrades);
-        
+        List<ScriptableUpgrade> availableUpgrades = new List<ScriptableUpgrade>();
+
+        foreach(ScriptableUpgrade upgrade in allUpgrades)
+        {
+            bool isMaxedOut = false;
+
+            switch (upgrade.type)
+            {
+                case UpgradeType.IncreaseBulletAmount:
+                    if (StatsManager.Instance.bulletAmount >= 5)
+                    {
+                        isMaxedOut = true;
+                    }
+                    break;
+                default:
+                    break;
+
+            }
+            if(isMaxedOut == false)
+            {
+                availableUpgrades.Add(upgrade);
+            }
+        }        
         // Aleatoriza a ordem da lista (usando Linq)
         availableUpgrades = availableUpgrades.OrderBy(x => Random.value).ToList();
         
@@ -173,7 +194,7 @@ public class UpgradeManager : MonoBehaviour
                 break;
                 
             case UpgradeType.IncreaseFireRate:
-                StatsManager.Instance.fireRate += 0.5f; // Aumenta 0.5 tiros/seg
+                StatsManager.Instance.fireRate += 1f; // Aumenta 0.5 tiros/seg
                 break;
                 
             case UpgradeType.IncreaseDamage:
@@ -195,6 +216,9 @@ public class UpgradeManager : MonoBehaviour
             case UpgradeType.IncreaseExpGain:
                 // Você precisará adicionar um multiplicador no LevelSystem
                 LevelSystem.Instance.expGainMultiplier += 0.5f;
+                break;
+            case UpgradeType.IncreaseBulletAmount:                
+                StatsManager.Instance.bulletAmount += 1;
                 break;
         }
     }

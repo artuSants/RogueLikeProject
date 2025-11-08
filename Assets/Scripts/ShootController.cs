@@ -5,17 +5,27 @@ public class ShootController : MonoBehaviour
     [Header("Referências")]
     public GameObject bulletPrefab;
     public Transform mira; // Ponto de disparo da bala
+    public Transform bulletContainer;
 
     [Header("Configurações de Tiro")]
     [Tooltip("Quantos tiros por segundo.")]
-    private float shotInterval;
     private float cooldown;
 
     [Header("Configurações da Mira")]
-    public GameObject nearestEnemy = null; 
+    public GameObject nearestEnemy = null;
+    public float turnSpeed = 10f; // Velocidade de rotação da mira
     void Start()
     {
-        shotInterval = 1f / StatsManager.Instance.fireRate;
+        
+        if (bulletContainer == null)
+        {
+            GameObject containerObj = GameObject.Find("[BulletContainer]");
+            if (containerObj == null)
+            {
+                containerObj = new GameObject("[BulletContainer]");
+            }
+            bulletContainer = containerObj.transform;
+        }
     }
 
     void Update()
@@ -29,18 +39,41 @@ public class ShootController : MonoBehaviour
         // --- 2. Lógica de Mira e Disparo ---
         if (nearestEnemy != null)
         {
-            // Mira no inimigo
-            // (Esta lógica de mira pode precisar de ajustes dependendo do seu jogo 3D/Isométrico)
+            // Verifica se o alvo atual saiu do alcance
+            float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+            if (distToCurrent > StatsManager.Instance.atkRange)
+            {
+                nearestEnemy = null; // Perde o alvo
+            }
+        }
+        if (nearestEnemy == null)
+        {
+            UpdateNearestEnemy(); // Esta função já checa o alcance
+        }
+        if (nearestEnemy != null)
+        {
+            // --- 3. CORREÇÃO DE ROTAÇÃO (SEM VIBRAÇÃO) ---
+            // Em vez de "teleportar" a rotação, vamos girar suavemente.
             Vector3 lookDirection = nearestEnemy.transform.position - transform.position;
-            lookDirection.y = 0; // Mantém o jogador reto (se for um jogo no plano XZ)
-            transform.rotation = Quaternion.LookRotation(lookDirection);
+            lookDirection.y = 0; 
+            
+            // Calcula a rotação que "queremos" ter
+            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
+            
+            // Usa Slerp para mover suavemente da rotação ATUAL para a rotação ALVO
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * turnSpeed);
+            // --- FIM DA CORREÇÃO DE ROTAÇÃO ---
+
 
             // Atira (se o tempo de recarga já passou)
             if (cooldown <= 0f)
             {
                 Disparar();
-                // Define o tempo do próximo tiro
-                cooldown = shotInterval;
+                
+                // --- 4. CORREÇÃO DO 'fireRate' ---
+                // Calcula o cooldown usando o valor ATUAL do StatsManager,
+                // em vez de usar o 'shotInterval' antigo do Start().
+                cooldown = 1f / StatsManager.Instance.fireRate;
             }
         }
     }
@@ -80,8 +113,42 @@ public class ShootController : MonoBehaviour
 
     void Disparar()
     {
-        GameObject bullet = Instantiate(bulletPrefab, mira.position, mira.rotation);
-        Destroy(bullet, 5f);
+        int amount = StatsManager.Instance.bulletAmount;
+        float spacing = StatsManager.Instance.angleSpacing;
+        
+        Vector3 spawnPosition = mira.position;
+        Quaternion baseRotation = mira.rotation;
+
+        if (amount == 1)
+        {
+            // 1. PEDE um projétil ao pool
+            GameObject bullet = BulletPool.Instance.GetBullet();
+            if (bullet == null) return; // Segurança
+
+            // 2. POSICIONA o projétil
+            bullet.transform.position = spawnPosition;
+            bullet.transform.rotation = baseRotation;
+            // O 'bullet.SetActive(true)' já foi feito pelo pool
+        }
+        else
+        {
+            float startAngle = -((float)amount - 1) / 2f * spacing;
+
+            for (int i = 0; i < amount; i++)
+            {
+                float currentAngle = startAngle + (i * spacing);
+                Quaternion angleOffset = Quaternion.Euler(0, currentAngle, 0);
+                Quaternion finalRotation = baseRotation * angleOffset;
+
+                // 1. PEDE um projétil ao pool
+                GameObject bullet = BulletPool.Instance.GetBullet();
+                if (bullet == null) continue; // Pula este se o pool falhar
+
+                // 2. POSICIONA o projétil
+                bullet.transform.position = spawnPosition;
+                bullet.transform.rotation = finalRotation;
+            }
+        }
     }
     void OnDrawGizmosSelected()
     {
