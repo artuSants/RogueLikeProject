@@ -5,8 +5,8 @@ public class EnemyController : MonoBehaviour
 {
     private Transform target;
     private float enemySpeed = 5f;
-    private float maxSpeed = 30f;
-    private float increase = 0.2f;
+    private float maxSpeed = 15f;
+    private float increase = 0.1f;
     [SerializeField]
     private float damage = 10f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created

@@ -5,6 +5,7 @@ using System.Collections;
 public class PlayerHealth : MonoBehaviour
 {
     public FloatingHealth healthBar;
+    public GameOver gameOver;
 
     private void Awake()
     {

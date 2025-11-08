@@ -20,6 +20,10 @@ public class PauseSystem : MonoBehaviour
     {
         Instance = this;
     }
+    void Start()
+    {
+        pauseScreen.SetActive(false);
+    }
 
     void Update()
     {

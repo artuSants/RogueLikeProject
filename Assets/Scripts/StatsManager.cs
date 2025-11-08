@@ -13,7 +13,7 @@ public class StatsManager : MonoBehaviour
     [Header("Stats do Jogador")]
     public float maxHealth = 50f;
     public float currentHealth;
-    public float moveSpeed = 30f;
+    public float moveSpeed = 20f;
 
     void Awake()
     {
