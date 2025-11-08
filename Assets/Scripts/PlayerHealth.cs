@@ -30,6 +30,6 @@ public class PlayerHealth : MonoBehaviour
 
     private void Die()
     {
-        GameOver.Instance.ShowGameOverScreen();
+        GameOver.Instance.ShowGameOverScreen(); 
     }
 }
