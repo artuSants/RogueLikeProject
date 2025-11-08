@@ -56,7 +56,7 @@ public class EnemyPool : MonoBehaviour
         if (pools[key].Count > 0)
         {
             GameObject enemy = pools[key].Dequeue(); // Tira da fila
-            enemy.SetActive(true); // Ativa-o
+            
             return enemy;
         }
         else
@@ -64,6 +64,8 @@ public class EnemyPool : MonoBehaviour
             // Se a piscina ESTÁ VAZIA, cria um novo (é o "custo" de expandir o pool)
             GameObject enemy = Instantiate(prefab, enemyContainer);
             enemy.name = key; // IMPORTANTE: Define o nome da instância!
+
+            enemy.SetActive(false);
             return enemy;
         }
     }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using UnityEngine.AI;
 
 public class EnemySpawn : MonoBehaviour
 {
@@ -79,6 +80,7 @@ public class EnemySpawn : MonoBehaviour
 
                     enemy.transform.position = spawnPos;
                     enemy.transform.rotation = Quaternion.identity;
+                    enemy.SetActive(true);
                 }
             }
         }

@@ -1,5 +1,8 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic; // Necessário para Dicionários e Listas!
+using UnityEngine.AI;
+using Unity.AI.Navigation;
 
 public class DynamicChunkLoader : MonoBehaviour
 {
@@ -23,12 +26,20 @@ public class DynamicChunkLoader : MonoBehaviour
 
     // Cérebro 1: Rastreia os chunks ATIVOS na cena
     private Dictionary<Vector2Int, GameObject> activeChunks = new Dictionary<Vector2Int, GameObject>();
-    
+
     // Cérebro 2: Guarda os chunks INATIVOS (desabilitados) para reutilizar
     private Queue<GameObject> chunkPool = new Queue<GameObject>();
 
+    private NavMeshSurface navMeshSurface;
+    private bool isBakingNavMesh = false;
+
     void Start()
     {
+        navMeshSurface = GetComponent<NavMeshSurface>();
+        if (navMeshSurface == null)
+        {
+            Debug.LogError("DynamicWorldLoader: Não foi encontrado um componente 'NavMeshSurface' neste objeto!");
+        }
         // 1. Cria um "container" limpo para guardar os chunks na Hierarquia
         chunkContainer = new GameObject("[ChunkContainer]").transform;
         
@@ -47,7 +58,12 @@ public class DynamicChunkLoader : MonoBehaviour
 
         // 3. Carrega os chunks iniciais ao redor do jogador
         currentPlayerChunk = GetChunkCoordsFromPosition(player.position);
+
         UpdateChunks();
+        if (navMeshSurface != null)
+        {
+            navMeshSurface.BuildNavMesh();
+        }
     }
 
     void Update()
@@ -58,10 +74,11 @@ public class DynamicChunkLoader : MonoBehaviour
         Vector2Int newPlayerChunk = GetChunkCoordsFromPosition(player.position);
         
         // 2. Só atualiza o mundo se o jogador MUDOU de chunk
-        if (newPlayerChunk != currentPlayerChunk)
+        if (newPlayerChunk != currentPlayerChunk && !isBakingNavMesh)
         {
             currentPlayerChunk = newPlayerChunk;
             UpdateChunks(); // Chama a função principal de carregar/descarregar
+            StartCoroutine(RebakeNavMesh());
         }
     }
 
@@ -119,7 +136,7 @@ public class DynamicChunkLoader : MonoBehaviour
 
         // --- 2. PASSO DE ATIVAÇÃO (LOAD) ---
         // Agora vamos checar todos os chunks que DEVEM existir
-        
+
         for (int x = -loadRadius; x <= loadRadius; x++)
         {
             for (int z = -loadRadius; z <= loadRadius; z++)
@@ -135,6 +152,10 @@ public class DynamicChunkLoader : MonoBehaviour
                 }
             }
         }
+        if (navMeshSurface != null)
+        {
+            navMeshSurface.BuildNavMesh(); // Este é o "Bake" por código
+        }
     }
 
     /// <summary>
@@ -148,14 +169,14 @@ public class DynamicChunkLoader : MonoBehaviour
         {
             // --- A) TEM CHUNK PARA REUTILIZAR ---
             // Pega um chunk da piscina
-            chunkToLoad = chunkPool.Dequeue(); 
+            chunkToLoad = chunkPool.Dequeue();
         }
         else
         {
             // --- B) PISCINA VAZIA, CRIAR UM NOVO ---
             // Pega um prefab ALEATÓRIO da sua lista
             GameObject prefab = chunkPrefabs[Random.Range(0, chunkPrefabs.Count)];
-            
+
             // Cria o novo chunk
             chunkToLoad = Instantiate(prefab, chunkContainer);
         }
@@ -164,11 +185,30 @@ public class DynamicChunkLoader : MonoBehaviour
         // Calcula a posição correta no mundo
         Vector3 position = new Vector3(key.x * chunkSize, 0, key.y * chunkSize);
         chunkToLoad.transform.position = position;
-        
+
         // Ativa o chunk (faz ele aparecer na cena)
         chunkToLoad.SetActive(true);
-        
+
         // Adiciona na lista de chunks ativos
         activeChunks.Add(key, chunkToLoad);
+    }
+    IEnumerator RebakeNavMesh()
+    {
+        isBakingNavMesh = true;
+
+        yield return null; // Espera um frame para garantir que tudo foi atualizado
+
+        navMeshSurface.BuildNavMesh();
+
+        // 2. CORRIGE O WARNING "JobTempAlloc"
+        // O warning diz que a memória temporária não pode ter mais de 4 frames.
+        // Então, esperamos 4 frames para dar tempo à Unity de limpar
+        // a memória do "bake" antes de permitirmos um novo.
+        for (int i = 0; i < 4; i++) 
+        {
+            yield return null;
+        }
+
+        isBakingNavMesh = false;
     }
 }

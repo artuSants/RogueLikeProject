@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
   bDamage: 20
-  fireRate: 10
+  fireRate: 1
   atkRange: 15
   bulletAmount: 1
   angleSpacing: 6
@@ -5060,6 +5060,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2035758786}
   - component: {fileID: 2035758787}
+  - component: {fileID: 2035758788}
   m_Layer: 0
   m_Name: WorldGrid
   m_TagString: Untagged
@@ -5097,10 +5098,45 @@ MonoBehaviour:
   player: {fileID: 6732396162797249520}
   chunkPrefabs:
   - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
-  - {fileID: 7463463963615974158, guid: 813a2e5d6ab1e1546a185072f74f74f4, type: 3}
-  - {fileID: 7463463963615974158, guid: 3158ea06341a80044a6e8e67f5802b48, type: 3}
-  chunkSize: 30
+  - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
+  - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
+  - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
+  - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
+  - {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+  chunkSize: 50
   loadRadius: 1
+--- !u!114 &2035758788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035758785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a5ac11cc976e418e8d13136b07e1f52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshSurface
+  m_SerializedVersion: 0
+  m_AgentTypeID: 0
+  m_CollectObjects: 0
+  m_Size: {x: 10, y: 10, z: 10}
+  m_Center: {x: 0, y: 2, z: 0}
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_UseGeometry: 0
+  m_DefaultArea: 0
+  m_GenerateLinks: 0
+  m_IgnoreNavMeshAgent: 1
+  m_IgnoreNavMeshObstacle: 1
+  m_OverrideTileSize: 0
+  m_TileSize: 256
+  m_OverrideVoxelSize: 0
+  m_VoxelSize: 0.16666667
+  m_MinRegionArea: 2
+  m_NavMeshData: {fileID: 23800000, guid: c8f7365f123b1254d9c1d8d5ee3fc8af, type: 2}
+  m_BuildHeightMesh: 0
 --- !u!1 &2103779757
 GameObject:
   m_ObjectHideFlags: 0
@@ -5143,7 +5179,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -278.91904, y: 0.0010070801}
+  m_AnchoredPosition: {x: -278.91907, y: 0.0010070801}
   m_SizeDelta: {x: -557.838, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2103779759

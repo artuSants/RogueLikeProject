@@ -16,7 +16,7 @@ public class ShootController : MonoBehaviour
     public float turnSpeed = 10f; // Velocidade de rotação da mira
     void Start()
     {
-        
+
         if (bulletContainer == null)
         {
             GameObject containerObj = GameObject.Find("[BulletContainer]");
@@ -30,7 +30,7 @@ public class ShootController : MonoBehaviour
 
     void Update()
     {
-        if(cooldown > 0f)
+        if (cooldown > 0f)
         {
             cooldown -= Time.deltaTime;
         }
@@ -39,27 +39,37 @@ public class ShootController : MonoBehaviour
         // --- 2. Lógica de Mira e Disparo ---
         if (nearestEnemy != null)
         {
-            // Verifica se o alvo atual saiu do alcance
-            float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
-            if (distToCurrent > StatsManager.Instance.atkRange)
+            if (nearestEnemy.activeInHierarchy == false)
             {
                 nearestEnemy = null; // Perde o alvo
+
             }
+            else
+            {
+                // Verifica se o alvo atual saiu do alcance
+                float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+                if (distToCurrent > StatsManager.Instance.atkRange)
+                {
+                    nearestEnemy = null; // Perde o alvo
+                }
+            }
+
         }
         if (nearestEnemy == null)
         {
             UpdateNearestEnemy(); // Esta função já checa o alcance
         }
+        
         if (nearestEnemy != null)
         {
             // --- 3. CORREÇÃO DE ROTAÇÃO (SEM VIBRAÇÃO) ---
             // Em vez de "teleportar" a rotação, vamos girar suavemente.
             Vector3 lookDirection = nearestEnemy.transform.position - transform.position;
-            lookDirection.y = 0; 
-            
+            lookDirection.y = 0;
+
             // Calcula a rotação que "queremos" ter
             Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
-            
+
             // Usa Slerp para mover suavemente da rotação ATUAL para a rotação ALVO
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * turnSpeed);
             // --- FIM DA CORREÇÃO DE ROTAÇÃO ---
@@ -69,7 +79,7 @@ public class ShootController : MonoBehaviour
             if (cooldown <= 0f)
             {
                 Disparar();
-                
+
                 // --- 4. CORREÇÃO DO 'fireRate' ---
                 // Calcula o cooldown usando o valor ATUAL do StatsManager,
                 // em vez de usar o 'shotInterval' antigo do Start().
@@ -101,7 +111,7 @@ public class ShootController : MonoBehaviour
         }
 
         // Range
-        if(tempNearest != null && nearestDistance <= StatsManager.Instance.atkRange)
+        if (tempNearest != null && nearestDistance <= StatsManager.Instance.atkRange)
         {
             nearestEnemy = tempNearest;
         }
@@ -115,7 +125,7 @@ public class ShootController : MonoBehaviour
     {
         int amount = StatsManager.Instance.bulletAmount;
         float spacing = StatsManager.Instance.angleSpacing;
-        
+
         Vector3 spawnPosition = mira.position;
         Quaternion baseRotation = mira.rotation;
 
@@ -152,14 +162,14 @@ public class ShootController : MonoBehaviour
     }
     void OnDrawGizmosSelected()
     {
-        
-        
+
+
         StatsManager stats = GetComponent<StatsManager>();
 
-        
+
         if (stats != null)
         {
-            
+
             Gizmos.color = Color.yellow;
             Gizmos.DrawWireSphere(transform.position, stats.atkRange);
         }
