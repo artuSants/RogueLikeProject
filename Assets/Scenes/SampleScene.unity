@@ -668,7 +668,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   bulletPrefab: {fileID: 8260732707818852135, guid: 975796455fa43304caa29f28cbb98b3e, type: 3}
-  initialPoolSize: 50
+  initialPoolSize: 100
 --- !u!1 &185234695
 GameObject:
   m_ObjectHideFlags: 0
@@ -5099,7 +5099,7 @@ MonoBehaviour:
   - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
   - {fileID: 7463463963615974158, guid: 813a2e5d6ab1e1546a185072f74f74f4, type: 3}
   - {fileID: 7463463963615974158, guid: 3158ea06341a80044a6e8e67f5802b48, type: 3}
-  chunkSize: 30
+  chunkSize: 60
   loadRadius: 1
 --- !u!1 &2103779757
 GameObject:
@@ -5143,7 +5143,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -278.91904, y: 0.0010070801}
+  m_AnchoredPosition: {x: -278.91907, y: 0.0010070801}
   m_SizeDelta: {x: -557.838, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2103779759
