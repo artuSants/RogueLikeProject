@@ -50,6 +50,12 @@ public class Projetil : MonoBehaviour
             }
 
         }
-        Destroy(gameObject);
+        if (lifeTimeCoroutine != null)
+        {
+            StopCoroutine(lifeTimeCoroutine);
+        }
+
+        // EM VEZ DE DESTRUIR, DEVOLVE AO POOL
+        BulletPool.Instance.ReturnBullet(gameObject);
     }
 }
