@@ -5098,8 +5098,6 @@ MonoBehaviour:
   player: {fileID: 6732396162797249520}
   chunkPrefabs:
   - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
-  - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
-  - {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
   chunkSize: 50
   loadRadius: 1
 --- !u!114 &2035758788

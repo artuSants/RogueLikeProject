@@ -14,7 +14,7 @@ public class ShootController : MonoBehaviour
     [Header("Configurações da Mira")]
     public GameObject nearestEnemy = null;
 
-    private float turnSpeed = 20f;
+    private float turnSpeed = 30f;
     void Start()
     {
 
@@ -65,7 +65,7 @@ public class ShootController : MonoBehaviour
             Vector3 lookDirection = nearestEnemy.transform.position - transform.position;
             lookDirection.y = 0;
             Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * turnSpeed);
+            transform.rotation = targetRotation;
 
             // Atira
             if (cooldown <= 0f)
