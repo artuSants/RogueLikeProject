@@ -13,7 +13,8 @@ public class ShootController : MonoBehaviour
 
     [Header("Configurações da Mira")]
     public GameObject nearestEnemy = null;
-    public float turnSpeed = 10f; // Velocidade de rotação da mira
+
+    private float turnSpeed = 20f;
     void Start()
     {
 
@@ -34,60 +35,46 @@ public class ShootController : MonoBehaviour
         {
             cooldown -= Time.deltaTime;
         }
-        UpdateNearestEnemy();
 
-        // --- 2. Lógica de Mira e Disparo ---
+        // --- 1. LÓGICA DE ALVO ---
+        // Primeiro, valida o alvo ATUAL
         if (nearestEnemy != null)
         {
-            if (nearestEnemy.activeInHierarchy == false)
+            // O alvo morreu ou saiu do alcance?
+            float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+            
+            // Note a verificação '!nearestEnemy.activeInHierarchy'
+            if (!nearestEnemy.activeInHierarchy || distToCurrent > StatsManager.Instance.atkRange)
             {
                 nearestEnemy = null; // Perde o alvo
-
             }
-            else
-            {
-                // Verifica se o alvo atual saiu do alcance
-                float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
-                if (distToCurrent > StatsManager.Instance.atkRange)
-                {
-                    nearestEnemy = null; // Perde o alvo
-                }
-            }
-
         }
+
+        // Se não temos um alvo (ou perdemos o anterior), TENTE encontrar um novo.
         if (nearestEnemy == null)
         {
-            UpdateNearestEnemy(); // Esta função já checa o alcance
+            // Só chama a função cara UMA VEZ e SÓ QUANDO PRECISO
+            UpdateNearestEnemy(); 
         }
-        
+
+        // --- 2. LÓGICA DE TIRO ---
+        // Se, depois de tudo, temos um alvo válido...
         if (nearestEnemy != null)
         {
-            // --- 3. CORREÇÃO DE ROTAÇÃO (SEM VIBRAÇÃO) ---
-            // Em vez de "teleportar" a rotação, vamos girar suavemente.
+            // Mira
             Vector3 lookDirection = nearestEnemy.transform.position - transform.position;
             lookDirection.y = 0;
-
-            // Calcula a rotação que "queremos" ter
             Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
-
-            // Usa Slerp para mover suavemente da rotação ATUAL para a rotação ALVO
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * turnSpeed);
-            // --- FIM DA CORREÇÃO DE ROTAÇÃO ---
 
-
-            // Atira (se o tempo de recarga já passou)
+            // Atira
             if (cooldown <= 0f)
             {
                 Disparar();
-
-                // --- 4. CORREÇÃO DO 'fireRate' ---
-                // Calcula o cooldown usando o valor ATUAL do StatsManager,
-                // em vez de usar o 'shotInterval' antigo do Start().
                 cooldown = 1f / StatsManager.Instance.fireRate;
             }
         }
     }
-
     // Esta é a função que você começou a escrever, mas otimizada
     void UpdateNearestEnemy()
     {
@@ -164,14 +151,10 @@ public class ShootController : MonoBehaviour
     {
 
 
-        StatsManager stats = GetComponent<StatsManager>();
-
-
-        if (stats != null)
+        if (Application.isPlaying && StatsManager.Instance != null)
         {
-
             Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position, stats.atkRange);
+            Gizmos.DrawWireSphere(transform.position, StatsManager.Instance.atkRange);
         }
     }
 }

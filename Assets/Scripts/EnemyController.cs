@@ -12,7 +12,6 @@ public class EnemyController : MonoBehaviour
     private float damage = 10f;
 
     private NavMeshAgent navMeshAgent;
-    private bool isOnNavMesh;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -22,10 +21,9 @@ public class EnemyController : MonoBehaviour
     void OnEnable()
     {
         // Verifica se o NavMeshAgent está em um NavMesh válido
-        isOnNavMesh = false;
-        if(navMeshAgent != null)
+        if (navMeshAgent != null)
         {
-            navMeshAgent.speed = enemySpeed;
+            navMeshAgent.enabled = false;
         }
     }
     // Update is called once per frame
@@ -36,23 +34,32 @@ public class EnemyController : MonoBehaviour
             return;
         }
 
-        if (!isOnNavMesh && navMeshAgent.isOnNavMesh)
-        {
-            isOnNavMesh = true;
-        }
-        if (isOnNavMesh)
+        if (navMeshAgent.enabled)
         {
             navMeshAgent.SetDestination(target.position);
         }
         else
         {
+            transform.LookAt(target);
+            transform.Translate(Vector3.forward * enemySpeed * Time.deltaTime);
+            if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
+            {
+                // **ENCONTRAMOS A NAVMESH!**
+                // Agora, ativamos o agente e o "teleportamos" (Warp) 
+                // para a posição válida que encontramos ('hit.position').
+
+                navMeshAgent.enabled = true;      // Ativa o agente
+                navMeshAgent.Warp(hit.position);  // Teleporta para o ponto válido
+                navMeshAgent.speed = enemySpeed;  // Define a velocidade
+
+                // A partir do próximo Update(), o 'if (navMeshAgent.enabled)'
+                // será verdadeiro e o agente assumirá o controle.
+            }
             if (enemySpeed < maxSpeed)
             {
                 enemySpeed += increase * Time.deltaTime;
             }
         }
-        transform.LookAt(target);
-            transform.Translate(Vector3.forward * enemySpeed * Time.deltaTime);
     }
 
     public void OnTriggerEnter(Collider other)
