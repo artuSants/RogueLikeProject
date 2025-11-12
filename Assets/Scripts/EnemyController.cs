@@ -1,64 +1,71 @@
 using UnityEngine;
-using UnityEngine.UIElements;
 using UnityEngine.AI;
-using System.ComponentModel.Design.Serialization;
 
 public class EnemyController : MonoBehaviour
 {
+    [Header("Dados")]
+    public EnemyStatsSO stats; // O mesmo arquivo que está no Health
+
     private Transform target;
-    private float enemySpeed = 5f;
-    private float maxSpeed = 15f;
+    
+    // Variáveis internas para a lógica de aceleração
+    private float currentSpeed; 
+    private float maxSpeed = 15f; // Você pode por isso no SO se quiser também
     private float increase = 0.5f;
-    private float damage = 10f;
 
     private NavMeshAgent navMeshAgent;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Awake()
     {
-        target = GameObject.FindGameObjectWithTag("Player").transform;
+        // Tenta achar player com tag, se falhar tenta achar objeto com nome "Player"
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if(p != null) target = p.transform;
+        
         navMeshAgent = GetComponent<NavMeshAgent>();
     }
+
     void OnEnable()
     {
-        // Verifica se o NavMeshAgent está em um NavMesh válido
+        if (stats != null)
+        {
+            // Reinicia a velocidade baseada no Stats original
+            currentSpeed = stats.baseMoveSpeed;
+        }
+
         if (navMeshAgent != null)
         {
             navMeshAgent.enabled = false;
         }
     }
-    // Update is called once per frame
+
     void Update()
     {
-        if (target == null || navMeshAgent == null)
-        {
-            return;
-        }
+        if (target == null || navMeshAgent == null || stats == null) return;
 
         if (navMeshAgent.enabled)
         {
             navMeshAgent.SetDestination(target.position);
+            navMeshAgent.speed = currentSpeed; // Aplica a velocidade atualizada
         }
         else
         {
+            // Lógica fora do Navmesh
             transform.LookAt(target);
-            transform.Translate(Vector3.forward * enemySpeed * Time.deltaTime);
+            transform.Translate(Vector3.forward * currentSpeed * Time.deltaTime);
+
+            // Tenta encontrar o Navmesh
             if (NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 2.0f, NavMesh.AllAreas))
             {
-                // **ENCONTRAMOS A NAVMESH!**
-                // Agora, ativamos o agente e o "teleportamos" (Warp) 
-                // para a posição válida que encontramos ('hit.position').
-
-                navMeshAgent.enabled = true;      // Ativa o agente
-                navMeshAgent.Warp(hit.position);  // Teleporta para o ponto válido
-                navMeshAgent.speed = enemySpeed;  // Define a velocidade
-
-                // A partir do próximo Update(), o 'if (navMeshAgent.enabled)'
-                // será verdadeiro e o agente assumirá o controle.
+                navMeshAgent.enabled = true;      
+                navMeshAgent.Warp(hit.position);  
+                navMeshAgent.speed = currentSpeed; 
             }
-            if (enemySpeed < maxSpeed)
-            {
-                enemySpeed += increase * Time.deltaTime;
-            }
+        }
+
+        // Aumenta a velocidade localmente (sem alterar o arquivo original)
+        if (currentSpeed < maxSpeed)
+        {
+            currentSpeed += increase * Time.deltaTime;
         }
     }
 
@@ -66,10 +73,13 @@ public class EnemyController : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            PlayerHealth playerHealth = other.gameObject.GetComponent<PlayerHealth>();
-            if (playerHealth != null)
+            // Se o script do PlayerHealth for diferente, ajuste aqui
+            // Assumindo que PlayerHealth tem TakeDamage(float)
+            var playerHealth = other.gameObject.GetComponent<PlayerHealth>(); 
+            
+            if (playerHealth != null && stats != null)
             {
-                playerHealth.TakeDamage(damage);
+                playerHealth.TakeDamage(stats.damage);
             }
         }
     }

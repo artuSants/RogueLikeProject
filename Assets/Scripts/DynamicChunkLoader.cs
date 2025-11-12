@@ -16,8 +16,8 @@ public class DynamicChunkLoader : MonoBehaviour
     public List<GameObject> specialPrefabs; // Coloque o Chunk 6 aqui!
 
     [Header("Configurações do Mundo")]
-    public float chunkSize = 90f;
-    public int loadRadius = 1;
+    public float chunkSize = 50f;
+    public int loadRadius = 2;
 
     [Header("Regras de Spawn Especial")]
     [Tooltip("Quantos 'chunks' de distância o jogador precisa andar para poder aparecer outro especial.")]
@@ -209,11 +209,10 @@ public class DynamicChunkLoader : MonoBehaviour
     }
 
     // Função auxiliar para calcular distância entre chunks (tipo Manhattan ou Euclidiana)
-    float GetDistance(Vector2Int a, Vector2Int b)
-    {
-        // Usa distância Euclidiana (raio real)
-        return Vector2.Distance(a, b);
-        // Se preferir distância em "blocos", use:
-        // return Mathf.Max(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
-    }
+    int GetDistance(Vector2Int a, Vector2Int b)
+{
+    // Retorna a maior diferença entre X ou Y. 
+    // Ex: se estou em (0,0) e o chunk é (1,1), a distância é 1.
+    return Mathf.Max(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
+}
 }

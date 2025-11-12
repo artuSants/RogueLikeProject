@@ -171,6 +171,67 @@ MonoBehaviour:
   maxHealth: 50
   currentHealth: 0
   moveSpeed: 20
+--- !u!1001 &53487240
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.575639
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.7153283
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -11.10038
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2257749343825597605, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_Name
+      value: Chunk 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
 --- !u!1 &85264101
 GameObject:
   m_ObjectHideFlags: 0
@@ -1335,14 +1396,14 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5849056, g: 0.5849056, b: 0.5849056, a: 1}
   m_Intensity: 2
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 2
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -1375,11 +1436,11 @@ Light:
     serializedVersion: 2
     m_Bits: 4294967295
   m_RenderingLayerMask: 1
-  m_Lightmapping: 4
+  m_Lightmapping: 2
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
   m_BounceIntensity: 1
-  m_ColorTemperature: 5000
+  m_ColorTemperature: 20000
   m_UseColorTemperature: 1
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
@@ -1399,7 +1460,7 @@ Transform:
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
   m_LocalRotation: {x: 0.36599848, y: 0.45315284, z: -0.21130858, w: 0.7848862}
-  m_LocalPosition: {x: 6.34, y: 3, z: -7.09}
+  m_LocalPosition: {x: -28.3, y: 18.6, z: -7.09}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2831,7 +2892,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0abc34dab3c516c449163d733786c4df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawn
-  enemyPrefab: {fileID: 6670063950559924075, guid: a197818ebbcf5ab4b85e4b86b34895d2, type: 3}
+  enemyPrefabs:
+  - {fileID: 6670063950559924075, guid: a197818ebbcf5ab4b85e4b86b34895d2, type: 3}
   mainCamera: {fileID: 330585545}
   startAmount: 1
   startInterval: 3
@@ -5103,7 +5165,7 @@ MonoBehaviour:
   - {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
   chunkSize: 50
   loadRadius: 1
-  minChunkDistanceForSpecial: 5
+  minChunkDistanceForSpecial: 6
   specialSpawnChance: 100
 --- !u!114 &2035758788
 MonoBehaviour:
@@ -5503,3 +5565,4 @@ SceneRoots:
   - {fileID: 814970850}
   - {fileID: 2135767565}
   - {fileID: 1998994628}
+  - {fileID: 53487240}
