@@ -5096,10 +5096,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DynamicChunkLoader
   player: {fileID: 6732396162797249520}
-  chunkPrefabs:
-  - {fileID: 7463463963615974158, guid: a5317da493d68184ba4f1440b23123fa, type: 3}
+  normalPrefabs:
+  - {fileID: 7463463963615974158, guid: e8b707ca338629b4b8fd9d43c8acc4e5, type: 3}
+  - {fileID: 7463463963615974158, guid: e4c80a13ea51bd9408e3dcc4b106f4b7, type: 3}
+  specialPrefabs:
+  - {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
   chunkSize: 50
   loadRadius: 1
+  minChunkDistanceForSpecial: 5
+  specialSpawnChance: 100
 --- !u!114 &2035758788
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5127,8 +5132,8 @@ MonoBehaviour:
   m_IgnoreNavMeshObstacle: 1
   m_OverrideTileSize: 0
   m_TileSize: 256
-  m_OverrideVoxelSize: 0
-  m_VoxelSize: 0.16666667
+  m_OverrideVoxelSize: 1
+  m_VoxelSize: 0.5
   m_MinRegionArea: 2
   m_NavMeshData: {fileID: 23800000, guid: c8f7365f123b1254d9c1d8d5ee3fc8af, type: 2}
   m_BuildHeightMesh: 0

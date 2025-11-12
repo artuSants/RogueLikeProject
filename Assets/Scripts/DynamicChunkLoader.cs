@@ -8,68 +8,71 @@ public class DynamicChunkLoader : MonoBehaviour
 {
     [Header("Referências")]
     public Transform player;
-    public List<GameObject> chunkPrefabs;
+    
+    [Header("Chunks Comuns (Floresta, Deserto, etc)")]
+    public List<GameObject> normalPrefabs;
+
+    [Header("Chunks Especiais (Vilas, Boss, etc)")]
+    public List<GameObject> specialPrefabs; // Coloque o Chunk 6 aqui!
 
     [Header("Configurações do Mundo")]
     public float chunkSize = 90f;
     public int loadRadius = 1;
 
+    [Header("Regras de Spawn Especial")]
+    [Tooltip("Quantos 'chunks' de distância o jogador precisa andar para poder aparecer outro especial.")]
+    public float minChunkDistanceForSpecial = 3f; // Ex: 3 blocos de distância
+    [Tooltip("Chance (0 a 100) de um especial aparecer se a distância for atingida.")]
+    [Range(0, 100)] public int specialSpawnChance = 100; 
+
     // --- Variáveis Privadas ---
     private Transform chunkContainer;
     private Vector2Int currentPlayerChunk;
     private Dictionary<Vector2Int, GameObject> activeChunks = new Dictionary<Vector2Int, GameObject>();
-    private Queue<GameObject> chunkPool = new Queue<GameObject>();
+    
+    // Multi-Pool: Separa comuns e especiais para não misturar
+    private Dictionary<string, Queue<GameObject>> chunkPools = new Dictionary<string, Queue<GameObject>>();
 
     private NavMeshSurface navMeshSurface;
-    private bool isBakingNavMesh = false;
+    private bool isUpdatingWorld = false; // Trava para não rodar rotinas encavaladas
+    
+    // Guarda a coordenada do ÚLTIMO especial que spawnou
+    // Iniciamos longe o suficiente (negativo) para permitir o primeiro spawn logo de cara
+    private Vector2Int lastSpecialChunkCoord = new Vector2Int(-999, -999);
 
     void Start()
     {
         navMeshSurface = GetComponent<NavMeshSurface>();
-        if (navMeshSurface == null)
-        {
-            Debug.LogError("DynamicWorldLoader: Não foi encontrado um componente 'NavMeshSurface'!");
-        }
-        
         chunkContainer = new GameObject("[ChunkContainer]").transform;
         
         if (player == null)
         {
-            player = GameObject.FindWithTag("Player").transform;
+            GameObject p = GameObject.FindWithTag("Player");
+            if (p != null) player = p.transform;
         }
 
         if (player == null)
         {
-            Debug.LogError("DynamicChunkLoader: Jogador não encontrado!");
-            this.enabled = false;
+            this.enabled = false; 
             return;
         }
 
-        // 3. Carrega os chunks iniciais
+        // Carregamento inicial imediato (sem delay para não cair no void)
         currentPlayerChunk = GetChunkCoordsFromPosition(player.position);
-        UpdateChunks(); // Esta função não vai mais fazer o bake
-
-        // 4. FAZ O BAKE INICIAL (e único síncrono)
-        // (Removido daqui, será chamado pelo UpdateChunks via Rebake)
-        if (navMeshSurface != null)
-        {
-            // REMOVIDO: navMeshSurface.BuildNavMesh();
-            // Em vez disso, chamamos o Rebake assíncrono
-            StartCoroutine(RebakeNavMesh());
-        }
+        StartCoroutine(UpdateChunksRoutine(true)); 
     }
 
     void Update()
     {
-        if (player == null) return;
+        if (player == null || isUpdatingWorld) return;
 
         Vector2Int newPlayerChunk = GetChunkCoordsFromPosition(player.position);
         
-        if (newPlayerChunk != currentPlayerChunk && !isBakingNavMesh)
+        // Se mudou de chunk, inicia a rotina de atualização
+        if (newPlayerChunk != currentPlayerChunk)
         {
             currentPlayerChunk = newPlayerChunk;
-            UpdateChunks(); // 1. Atualiza os terrenos
-            StartCoroutine(RebakeNavMesh()); // 2. Manda fazer o bake ASSÍNCRONO
+            StartCoroutine(UpdateChunksRoutine(false));
         }
     }
 
@@ -80,93 +83,137 @@ public class DynamicChunkLoader : MonoBehaviour
         return new Vector2Int(x, z);
     }
 
-    void UpdateChunks()
+    // --- ROTINA PRINCIPAL (OTIMIZADA) ---
+    IEnumerator UpdateChunksRoutine(bool isInstant)
     {
-        // --- 1. PASSO DE DESATIVAÇÃO (UNLOAD) ---
-        List<Vector2Int> chunksToDisable = new List<Vector2Int>();
-        foreach (Vector2Int key in activeChunks.Keys)
-        {
-            float distanceX = Mathf.Abs(key.x - currentPlayerChunk.x);
-            float distanceZ = Mathf.Abs(key.y - currentPlayerChunk.y);
+        isUpdatingWorld = true;
 
-            if (distanceX > loadRadius || distanceZ > loadRadius)
+        // 1. DESATIVAÇÃO (Rápido, pode fazer tudo num frame)
+        List<Vector2Int> chunksToDisable = new List<Vector2Int>();
+        foreach (var kvp in activeChunks)
+        {
+            if (GetDistance(kvp.Key, currentPlayerChunk) > loadRadius)
             {
-                chunksToDisable.Add(key);
+                chunksToDisable.Add(kvp.Key);
             }
         }
         
         foreach (Vector2Int key in chunksToDisable)
         {
-            GameObject chunkToDisable = activeChunks[key];
-            chunkToDisable.SetActive(false);
-            chunkPool.Enqueue(chunkToDisable);
-            activeChunks.Remove(key);
+            RecycleChunk(key);
         }
 
-        // --- 2. PASSO DE ATIVAÇÃO (LOAD) ---
+        // 2. ATIVAÇÃO (Lento? Fazemos um por frame!)
+        bool spawnedSomethingNew = false;
+
         for (int x = -loadRadius; x <= loadRadius; x++)
         {
             for (int z = -loadRadius; z <= loadRadius; z++)
             {
-                Vector2Int key = new Vector2Int(currentPlayerChunk.x + x, currentPlayerChunk.y + z);
+                Vector2Int targetKey = new Vector2Int(currentPlayerChunk.x + x, currentPlayerChunk.y + z);
 
-                if (!activeChunks.ContainsKey(key))
+                if (!activeChunks.ContainsKey(targetKey))
                 {
-                    LoadChunk(key);
+                    // Cria/Ativa o chunk
+                    SpawnChunkAt(targetKey);
+                    spawnedSomethingNew = true;
+
+                    // OTIMIZAÇÃO CRUCIAL:
+                    // Se não for o load inicial, espera um frame entre cada spawn.
+                    // Isso elimina o travamento (stutter).
+                    if (!isInstant) yield return null; 
                 }
             }
         }
-        
-        // **REMOVIDO DAQUI!**
-        // O "bake" não é mais feito aqui. Ele é chamado no Update()
-        // DEPOIS que esta função termina.
-        // if (navMeshSurface != null)
-        // {
-        //     navMeshSurface.BuildNavMesh(); 
-        // }
+
+        // 3. REBAKE NAVMESH (Só se algo mudou)
+        if (spawnedSomethingNew && navMeshSurface != null)
+        {
+            // Espera mais um frame para garantir que tudo se posicionou
+            yield return null; 
+            
+            NavMeshData navData = navMeshSurface.navMeshData;
+            AsyncOperation op = navMeshSurface.UpdateNavMesh(navData);
+            while (!op.isDone) yield return null;
+        }
+
+        isUpdatingWorld = false;
     }
 
-    void LoadChunk(Vector2Int key)
+    // --- LÓGICA DE SPAWN INTELIGENTE ---
+    void SpawnChunkAt(Vector2Int key)
     {
-        GameObject chunkToLoad;
+        GameObject prefabToUse = null;
 
-        if (chunkPool.Count > 0)
+        // 1. Calcula distância até o último especial
+        float distToLastSpecial = Vector2.Distance(key, lastSpecialChunkCoord);
+
+        // 2. Decide se vai ser Especial ou Comum
+        bool canSpawnSpecial = (specialPrefabs.Count > 0) && 
+                               (distToLastSpecial >= minChunkDistanceForSpecial);
+
+        if (canSpawnSpecial && Random.Range(0, 100) < specialSpawnChance)
         {
-            chunkToLoad = chunkPool.Dequeue();
+            // --- SPAWNAR ESPECIAL (CHUNK 6) ---
+            prefabToUse = specialPrefabs[Random.Range(0, specialPrefabs.Count)];
+            lastSpecialChunkCoord = key; // Atualiza a posição do último especial!
         }
         else
         {
-            GameObject prefab = chunkPrefabs[Random.Range(0, chunkPrefabs.Count)];
-            chunkToLoad = Instantiate(prefab, chunkContainer);
+            // --- SPAWNAR COMUM ---
+            if (normalPrefabs.Count > 0)
+                prefabToUse = normalPrefabs[Random.Range(0, normalPrefabs.Count)];
         }
 
-        Vector3 position = new Vector3(key.x * chunkSize, 0, key.y * chunkSize);
-        chunkToLoad.transform.position = position;
-        chunkToLoad.SetActive(true);
-        activeChunks.Add(key, chunkToLoad);
+        if (prefabToUse == null) return;
+
+        // 3. Sistema de Pool (Pega da gaveta ou cria novo)
+        GameObject chunkObj = GetFromPool(prefabToUse);
+
+        // Posiciona
+        Vector3 worldPos = new Vector3(key.x * chunkSize, 0, key.y * chunkSize);
+        chunkObj.transform.position = worldPos;
+        chunkObj.SetActive(true);
+
+        activeChunks.Add(key, chunkObj);
     }
-    
-    // **FUNÇÃO DE REBAKE TOTALMENTE MODIFICADA**
-    IEnumerator RebakeNavMesh()
+
+    void RecycleChunk(Vector2Int key)
     {
-        isBakingNavMesh = true;
-
-        // Pega os dados da NavMesh (NavMeshData) que o Surface usa
-        NavMeshData navData = navMeshSurface.navMeshData;
+        GameObject chunk = activeChunks[key];
+        chunk.SetActive(false);
         
-        // UpdateNavMesh é a versão NÃO-BLOQUEANTE (assíncrona).
-        // Ela retorna uma operação que podemos aguardar.
-        AsyncOperation operation = navMeshSurface.UpdateNavMesh(navData);
-
-        // Espera a operação terminar (em segundo plano) sem travar o jogo
-        while (!operation.isDone)
+        string poolKey = chunk.name; // Nome do prefab
+        if (!chunkPools.ContainsKey(poolKey))
         {
-            yield return null; // Espera o próximo frame
+            chunkPools.Add(poolKey, new Queue<GameObject>());
         }
-        
-        // O "for" de 4 frames não é mais necessário,
-        // pois estamos esperando a operação real terminar.
+        chunkPools[poolKey].Enqueue(chunk);
 
-        isBakingNavMesh = false;
+        activeChunks.Remove(key);
+    }
+
+    GameObject GetFromPool(GameObject prefab)
+    {
+        string key = prefab.name;
+        if (chunkPools.ContainsKey(key) && chunkPools[key].Count > 0)
+        {
+            return chunkPools[key].Dequeue();
+        }
+        else
+        {
+            GameObject newChunk = Instantiate(prefab, chunkContainer);
+            newChunk.name = key; // Remove (Clone) para manter consistência
+            return newChunk;
+        }
+    }
+
+    // Função auxiliar para calcular distância entre chunks (tipo Manhattan ou Euclidiana)
+    float GetDistance(Vector2Int a, Vector2Int b)
+    {
+        // Usa distância Euclidiana (raio real)
+        return Vector2.Distance(a, b);
+        // Se preferir distância em "blocos", use:
+        // return Mathf.Max(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
     }
 }
