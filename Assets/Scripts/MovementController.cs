@@ -15,6 +15,10 @@ public class MovementController : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        if (shootController == null)
+        {
+            shootController = GetComponent<ShootController>();
+        }
         if (rb == null)
         {
             Debug.LogError("MovementController precisa de um Rigidbody no objeto " + gameObject.name);

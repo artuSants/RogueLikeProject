@@ -6,6 +6,10 @@ public class TimerController : MonoBehaviour
     public TextMeshProUGUI timerText;
     private float elapsedTime;
 
+    void Start()
+    {
+        Application.targetFrameRate = 60;
+    }
     void Update()
     {
         elapsedTime = Time.timeSinceLevelLoad;

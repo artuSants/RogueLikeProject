@@ -2,34 +2,39 @@ using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    public float health = 100f;
-    public float currentHealth;
-    public FloatingHealth healthBar;
-    private float expOnDeath = 15f;
+    [Header("Dados do Inimigo")]
+    public EnemyStatsSO stats; // ARRASTE O DATA AQUI NO PREFAB
 
+    // Variáveis de controle runtime
+    private float currentHealth;
+    private FloatingHealth healthBar;
     private bool isDead = false;
 
     private void Awake()
     {
         healthBar = GetComponentInChildren<FloatingHealth>();
     }
+
     void OnEnable()
     {
-        currentHealth = health;
+        if (stats == null)
+        {
+            Debug.LogError("Faltou atribuir o EnemyStatsSO no inimigo: " + gameObject.name);
+            return;
+        }
+
+        // Inicializa a vida baseada no ScriptableObject
+        currentHealth = stats.maxHealth;
         isDead = false;
 
         if(healthBar != null)
         {
-            healthBar.UpdateHealthBar(currentHealth, health);
+            healthBar.UpdateHealthBar(currentHealth, stats.maxHealth);
         }
     }
-    void Start()
-    {
-        if(healthBar == null)
-        {
-            healthBar = GetComponentInChildren<FloatingHealth>();
-        }
-    }
+
+    // Start removido pois a lógica já está no Awake/OnEnable
+
     public void TakeDamage(float amount)
     {
         if (isDead) return;
@@ -38,7 +43,7 @@ public class EnemyHealth : MonoBehaviour
 
         if(healthBar != null)
         {
-            healthBar.UpdateHealthBar(currentHealth, health);
+            healthBar.UpdateHealthBar(currentHealth, stats.maxHealth);
         }
 
         if (currentHealth <= 0)
@@ -49,7 +54,11 @@ public class EnemyHealth : MonoBehaviour
 
     private void Die()
     {
-        LevelSystem.Instance.GainExp(expOnDeath);
+        isDead = true; // Previne chamar Die várias vezes
+        
+        // Pega o XP do ScriptableObject
+        if(LevelSystem.Instance != null) 
+             LevelSystem.Instance.GainExp(stats.expOnDeath);
 
         EnemyPool.Instance.ReturnEnemy(gameObject);
     }

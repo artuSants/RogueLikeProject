@@ -1,81 +1,54 @@
 using UnityEngine;
 using System.Collections;
-using UnityEngine.AI;
 
 public class EnemySpawn : MonoBehaviour
 {
     [Header("Referências")]
-    public GameObject enemyPrefab;
+    // Mudamos de GameObject único para Array []
+    public GameObject[] enemyPrefabs; 
     public Camera mainCamera;
-    
 
-    [Header("Configurações de Spawn (Iniciais)")]
-    [Tooltip("Altura Y onde os inimigos vão spawnar.")]
+    [Header("Configurações de Spawn")]
     private float spawnH = 0.5f;
-    [Tooltip("Distância 'buffer' para spawnar fora da tela.")]
     private float spawnB = 2f;
     
-    [Header("Controle de Dificuldade")]
-    [Tooltip("Quantos inimigos spawnar no início (Tempo = 0).")]
+    [Header("Dificuldade")]
     public int startAmount = 1;
-    [Tooltip("Intervalo (em segundos) entre ondas no início.")]
     public float startInterval = 3f;
-
-    [Space(10)]
-    [Tooltip("Quantos inimigos spawnar no tempo máximo (ex: 10 min).")]
     public int maxAmount = 30;
-    [Tooltip("Intervalo (em segundos) entre ondas no tempo máximo.")]
     public float minInterval = 0.5f;
-
-    [Space(10)]
-    [Tooltip("Tempo total (em segundos) para atingir a dificuldade máxima (10 min = 600s).")]
     public float maxGameTime = 120f; 
-
 
     void Start()
     {
-        if (mainCamera == null) {
-            mainCamera = Camera.main;
-        }        
+        if (mainCamera == null) mainCamera = Camera.main;
         StartCoroutine(SpawnLoop());
     }
     
     private IEnumerator SpawnLoop()
     {
-        // Loop infinito de spawn
         while (true)
         {
-            // --- 1. Calcular Dificuldade Atual ---
-            
-            // Pega o tempo (em segundos) desde que a cena começou
             float gameTime = Time.timeSinceLevelLoad; 
-
-            // Calcula o progresso do jogo (um valor de 0.0 a 1.0)
-            // Clamp01 garante que o valor não passe de 1.0 após os 10 min
             float progress = Mathf.Clamp01(gameTime / maxGameTime);
 
-            // --- 2. Calcular Valores Atuais ---
-
-            // Calcula o intervalo ATUAL entre as ondas
-            // Lerp = Interpolação Linear. Vai de startInterval para minInterval
             float currentInterval = Mathf.Lerp(startInterval, minInterval, progress);
-            
-            // Calcula a quantidade ATUAL de inimigos por onda
             int currentAmount = Mathf.RoundToInt(Mathf.Lerp(startAmount, maxAmount, progress));
 
-            // --- 3. Esperar ---
-            // Espera o tempo de intervalo calculado
             yield return new WaitForSeconds(currentInterval);
 
-            // --- 4. Spawnar a Onda ---
-            if (enemyPrefab != null)
+            if (enemyPrefabs != null && enemyPrefabs.Length > 0)
             {
-                // Faz um loop para spawnar a quantidade de inimigos da onda
                 for (int i = 0; i < currentAmount; i++)
                 {
+                    // 1. Escolhe um prefab aleatório da lista
+                    GameObject randomPrefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
+
                     Vector3 spawnPos = GetOffScreenSpawnPosition();
 
-                    GameObject enemy = EnemyPool.Instance.GetEnemy(enemyPrefab);
+                    // 2. Pede para o Pool criar especificamente ESSE prefab
+                    GameObject enemy = EnemyPool.Instance.GetEnemy(randomPrefab);
+                    
                     if (enemy == null) continue;
 
                     enemy.transform.position = spawnPos;
@@ -85,8 +58,8 @@ public class EnemySpawn : MonoBehaviour
             }
         }
     }
-
-    // Sua função GetOffScreenSpawnPosition() continua IDÊNTICA.
+    
+    // Função GetOffScreenSpawnPosition mantida igual (ocultei pra economizar espaço)
     private Vector3 GetOffScreenSpawnPosition()
     {
         Plane groundPlane = new Plane(Vector3.up, new Vector3(0, spawnH, 0));
@@ -138,5 +111,5 @@ public class EnemySpawn : MonoBehaviour
                 break;
         }
         return new Vector3(spawnX, spawnH, spawnZ);
-    } 
+    }
 }

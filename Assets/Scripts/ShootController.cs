@@ -14,7 +14,6 @@ public class ShootController : MonoBehaviour
     [Header("Configurações da Mira")]
     public GameObject nearestEnemy = null;
 
-    private float turnSpeed = 30f;
     void Start()
     {
 
