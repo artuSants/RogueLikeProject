@@ -2675,6 +2675,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 783554908726399726, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Radius
+      value: 0.6304046
+      objectReference: {fileID: 0}
+    - target: {fileID: 783554908726399726, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 783554908726399726, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Center.z
+      value: 0.09
+      objectReference: {fileID: 0}
     - target: {fileID: 1485222164887541037, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2689,7 +2701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2045759273518317854, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.29
       objectReference: {fileID: 0}
     - target: {fileID: 2045759273518317854, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2727,16 +2739,48 @@ PrefabInstance:
       propertyPath: m_Name
       value: Character
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 5369743861296705222, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Animations.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6069381150522395847, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Avatar
+      value: 
+      objectReference: {fileID: 9000000, guid: 60d8dad785f7742488491fc979f2ac36, type: 3}
+    m_RemovedComponents:
+    - {fileID: 5369743861296705222, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+    - {fileID: 8990757372521793267, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3340081021084720445, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1076194894}
   m_SourcePrefab: {fileID: 100100000, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
 --- !u!4 &1076194892 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2045759273518317854, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
   m_PrefabInstance: {fileID: 1076194891}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1076194893 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3340081021084720445, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+  m_PrefabInstance: {fileID: 1076194891}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1076194894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076194893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf672d0f84787cf4681a0d0d1273f3d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimation
+  animator: {fileID: 0}
+  rb: {fileID: 0}
 --- !u!1 &1129942796
 GameObject:
   m_ObjectHideFlags: 0

@@ -45,9 +45,10 @@ GameObject:
   - component: {fileID: 8831263524843413413}
   - component: {fileID: 3372785504805568081}
   - component: {fileID: 783554908726399726}
+  - component: {fileID: 8990757372521793267}
   m_Layer: 0
   m_Name: Character
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -163,6 +164,20 @@ CapsuleCollider:
   m_Height: 3.5124235
   m_Direction: 1
   m_Center: {x: 0, y: 1.5351696, z: 0.09}
+--- !u!114 &8990757372521793267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3340081021084720445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf672d0f84787cf4681a0d0d1273f3d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimation
+  animator: {fileID: 0}
+  rb: {fileID: 0}
 --- !u!1 &5433170190141927405
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,7 +631,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 60d8dad785f7742488491fc979f2ac36, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5369743861296705222}
+      addedObject: {fileID: 6069381150522395847}
   m_SourcePrefab: {fileID: 100100000, guid: 60d8dad785f7742488491fc979f2ac36, type: 3}
 --- !u!4 &8154433925723351965 stripped
 Transform:
@@ -628,19 +643,25 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 60d8dad785f7742488491fc979f2ac36, type: 3}
   m_PrefabInstance: {fileID: 8548086144118492278}
   m_PrefabAsset: {fileID: 0}
---- !u!111 &5369743861296705222
-Animation:
+--- !u!95 &6069381150522395847
+Animator:
+  serializedVersion: 7
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8818486634158895399}
   m_Enabled: 1
-  serializedVersion: 4
-  m_Animation: {fileID: 0}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
+  m_Avatar: {fileID: 9000000, guid: 60d8dad785f7742488491fc979f2ac36, type: 3}
+  m_Controller: {fileID: 9100000, guid: 13dff33d62f817b439d9f3f1737809f4, type: 2}
+  m_CullingMode: 0
   m_UpdateMode: 0
-  m_CullingType: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
