@@ -627,7 +627,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   bulletPrefab: {fileID: 8260732707818852135, guid: 975796455fa43304caa29f28cbb98b3e, type: 3}
-  initialPoolSize: 100
+  initialPoolSize: 50
 --- !u!1 &185234695
 GameObject:
   m_ObjectHideFlags: 0
@@ -2517,8 +2517,8 @@ MonoBehaviour:
   - {fileID: 6670063950559924075, guid: a197818ebbcf5ab4b85e4b86b34895d2, type: 3}
   mainCamera: {fileID: 330585545}
   startAmount: 1
-  startInterval: 3
-  maxAmount: 30
+  startInterval: 5
+  maxAmount: 10
   minInterval: 0.5
   maxGameTime: 600
 --- !u!114 &916155133
@@ -2701,7 +2701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2045759273518317854, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.29
+      value: 0.03
       objectReference: {fileID: 0}
     - target: {fileID: 2045759273518317854, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_LocalPosition.z
