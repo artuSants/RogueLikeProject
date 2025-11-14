@@ -130,7 +130,7 @@ public class DynamicChunkLoader : MonoBehaviour
         if (spawnedSomethingNew && navMeshSurface != null)
         {
             // Espera mais um frame para garantir que tudo se posicionou
-            yield return null; 
+            yield return new WaitForSeconds(3f); 
             
             NavMeshData navData = navMeshSurface.navMeshData;
             AsyncOperation op = navMeshSurface.UpdateNavMesh(navData);
