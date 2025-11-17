@@ -10,6 +10,7 @@ public class CharacterAnimation : MonoBehaviour
     private string speedParam = "Speed";
     private string aimParam = "isAiming"; // NOVO: Crie um Trigger com este nome
     private string deadParam = "isDead";
+    private string fireRateParam = "FireRate";
 
     void Start()
     {
@@ -42,6 +43,13 @@ public class CharacterAnimation : MonoBehaviour
     public void SetAiming(bool isAiming)
     {
         if (animator) animator.SetBool(aimParam, isAiming);
+    }
+    public void UpdateFireRate(float rate)
+    {
+        // Se a cadência for 0, usa 1 (padrão) para não parar a animação
+        if (rate <= 0) rate = 1f; 
+        
+        if (animator) animator.SetFloat(fireRateParam, rate);
     }
     public void PlayDeath()
     {

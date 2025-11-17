@@ -39,43 +39,46 @@ public class ShootController : MonoBehaviour
             cooldown -= Time.deltaTime;
         }
 
-        // --- 1. LÓGICA DE ALVO ---
-        // Primeiro, valida o alvo ATUAL
+        // --- 1. LÓGICA DE ALVO (VALIDAR ALVO ATUAL) ---
         if (nearestEnemy != null)
         {
-            // O alvo morreu ou saiu do alcance?
             float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
-            
-            // Note a verificação '!nearestEnemy.activeInHierarchy'
-            if (!nearestEnemy.activeInHierarchy || distToCurrent > StatsManager.Instance.atkRange)
+            float loseRange = StatsManager.Instance.atkRange + 1.0f; 
+
+            if (!nearestEnemy.activeInHierarchy || distToCurrent > loseRange) 
             {
                 nearestEnemy = null; // Perde o alvo
             }
         }
 
-        // Se não temos um alvo (ou perdemos o anterior), TENTE encontrar um novo.
+        // --- ENCONTRAR NOVO ALVO ---
         if (nearestEnemy == null)
         {
-            // Só chama a função cara UMA VEZ e SÓ QUANDO PRECISO
             UpdateNearestEnemy(); 
         }
+
+        // --- LÓGICA DE ANIMAÇÃO (LIGAR/DESLIGAR MIRA) ---
         if (nearestEnemy != null && !isAiming)
         {
-            // Acabamos de ADQUIRIR um alvo
             characterAnimation.SetAiming(true);
             isAiming = true;
         }
         else if (nearestEnemy == null && isAiming)
         {
-            // Acabamos de PERDER o alvo
             characterAnimation.SetAiming(false);
             isAiming = false;
         }
 
-        // --- 2. LÓGICA DE TIRO ---
-        // Se, depois de tudo, temos um alvo válido...
+        // --- 2. LÓGICA DE TIRO E VELOCIDADE DE ANIMAÇÃO ---
         if (nearestEnemy != null)
         {
+            // Pega a cadência atual
+            float currentFireRate = StatsManager.Instance.fireRate;
+
+            // NOVO: Envia a cadência para o Animator CADA FRAME
+            // (Se o jogador pegar um upgrade, a animação acelera em tempo real)
+            characterAnimation.UpdateFireRate(currentFireRate);
+
             // Mira
             Vector3 lookDirection = nearestEnemy.transform.position - transform.position;
             lookDirection.y = 0;
@@ -86,11 +89,18 @@ public class ShootController : MonoBehaviour
             if (cooldown <= 0f)
             {
                 Disparar();
-                cooldown = 1f / StatsManager.Instance.fireRate;
+                // Usamos a variável local para garantir a sincronia
+                cooldown = 1f / currentFireRate; 
             }
         }
-    }
-    // Esta é a função que você começou a escrever, mas otimizada
+        else
+        {
+            // NOVO: Se não estamos mirando, resetamos a velocidade da animação
+            // para o padrão (1), caso contrário ela ficaria "presa" na
+            // velocidade do último tiro.
+            characterAnimation.UpdateFireRate(1f);
+        }
+    }// Esta é a função que você começou a escrever, mas otimizada
     void UpdateNearestEnemy()
     {
         // A função LENTA que agora só roda de vez em quando
