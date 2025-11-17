@@ -15,6 +15,7 @@ public class ShootController : MonoBehaviour
     public GameObject nearestEnemy = null;
 
     private CharacterAnimation characterAnimation;
+    private bool isAiming = false;
 
     void Start()
     {
@@ -57,6 +58,18 @@ public class ShootController : MonoBehaviour
         {
             // Só chama a função cara UMA VEZ e SÓ QUANDO PRECISO
             UpdateNearestEnemy(); 
+        }
+        if (nearestEnemy != null && !isAiming)
+        {
+            // Acabamos de ADQUIRIR um alvo
+            characterAnimation.SetAiming(true);
+            isAiming = true;
+        }
+        else if (nearestEnemy == null && isAiming)
+        {
+            // Acabamos de PERDER o alvo
+            characterAnimation.SetAiming(false);
+            isAiming = false;
         }
 
         // --- 2. LÓGICA DE TIRO ---
@@ -118,10 +131,6 @@ public class ShootController : MonoBehaviour
         Vector3 spawnPosition = mira.position;
         Quaternion baseRotation = mira.rotation;
 
-        if (characterAnimation != null)
-        {
-            characterAnimation.PlayShoot();
-        }
 
         if (amount == 1)
         {

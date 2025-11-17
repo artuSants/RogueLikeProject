@@ -8,7 +8,7 @@ public class CharacterAnimation : MonoBehaviour
 
     // O nome do parâmetro que criamos no Animator
     private string speedParam = "Speed";
-    private string shootParam = "Shoot"; // NOVO: Crie um Trigger com este nome
+    private string aimParam = "isAiming"; // NOVO: Crie um Trigger com este nome
     private string deadParam = "isDead";
 
     void Start()
@@ -39,9 +39,9 @@ public class CharacterAnimation : MonoBehaviour
         }
     }
 
-    public void PlayShoot()
+    public void SetAiming(bool isAiming)
     {
-        if (animator) animator.SetTrigger(shootParam);
+        if (animator) animator.SetBool(aimParam, isAiming);
     }
     public void PlayDeath()
     {
