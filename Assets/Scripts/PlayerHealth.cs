@@ -66,5 +66,5 @@ public class PlayerHealth : MonoBehaviour
 
         // 4. Mostra a tela de Game Over (SÓ DEPOIS de esperar)
         GameOver.Instance.ShowGameOverScreen();
-    }
+    } 
 }
