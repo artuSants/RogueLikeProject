@@ -8,6 +8,8 @@ public class CharacterAnimation : MonoBehaviour
 
     // O nome do parâmetro que criamos no Animator
     private string speedParam = "Speed";
+    private string shootParam = "Shoot"; // NOVO: Crie um Trigger com este nome
+    private string deadParam = "isDead";
 
     void Start()
     {
@@ -35,5 +37,15 @@ public class CharacterAnimation : MonoBehaviour
             // Envia para o Animator com uma suavização (DampTime) de 0.1s
             animator.SetFloat(speedParam, currentSpeed, 0.1f, Time.deltaTime);
         }
+    }
+
+    public void PlayShoot()
+    {
+        if (animator) animator.SetTrigger(shootParam);
+    }
+    public void PlayDeath()
+    {
+        // Usamos um Bool para "travar" o personagem no estado de morte
+        if (animator) animator.SetBool(deadParam, true); 
     }
 }

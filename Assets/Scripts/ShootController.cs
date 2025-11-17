@@ -14,8 +14,11 @@ public class ShootController : MonoBehaviour
     [Header("Configurações da Mira")]
     public GameObject nearestEnemy = null;
 
+    private CharacterAnimation characterAnimation;
+
     void Start()
     {
+        characterAnimation = GetComponent<CharacterAnimation>();
 
         if (bulletContainer == null)
         {
@@ -114,6 +117,11 @@ public class ShootController : MonoBehaviour
 
         Vector3 spawnPosition = mira.position;
         Quaternion baseRotation = mira.rotation;
+
+        if (characterAnimation != null)
+        {
+            characterAnimation.PlayShoot();
+        }
 
         if (amount == 1)
         {

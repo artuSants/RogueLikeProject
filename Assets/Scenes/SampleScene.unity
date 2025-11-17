@@ -2687,6 +2687,10 @@ PrefabInstance:
       propertyPath: m_Center.z
       value: 0.09
       objectReference: {fileID: 0}
+    - target: {fileID: 783554908726399726, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 13400000, guid: 5d5ea4d2514147b4eaed3a41398355db, type: 2}
     - target: {fileID: 1485222164887541037, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2747,6 +2751,10 @@ PrefabInstance:
       propertyPath: m_Avatar
       value: 
       objectReference: {fileID: 9000000, guid: 60d8dad785f7742488491fc979f2ac36, type: 3}
+    - target: {fileID: 6069381150522395847, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_CullingMode
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5369743861296705222, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
     - {fileID: 8990757372521793267, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
