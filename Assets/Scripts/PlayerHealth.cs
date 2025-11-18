@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
 
     private CharacterAnimation characterAnimation;
     public float deathAnimationDuration = 2.3f;
-    private bool isDead = false;
+    public bool isDead { get; private set; } = false;
 
     private void Awake()
     {

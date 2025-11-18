@@ -164,9 +164,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
   bDamage: 20
-  fireRate: 1
+  fireRate: 5
   atkRange: 15
-  bulletAmount: 1
+  bulletAmount: 5
   angleSpacing: 6
   maxHealth: 50
   currentHealth: 0
@@ -932,7 +932,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.35429102, y: 0, z: 0, w: 0.93513525}
-  m_LocalPosition: {x: 0, y: 22.6, z: -26.5}
+  m_LocalPosition: {x: 0, y: 36.4, z: -32.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2530,8 +2530,8 @@ MonoBehaviour:
   mainCamera: {fileID: 330585545}
   startAmount: 1
   startInterval: 5
-  maxAmount: 10
-  minInterval: 0.5
+  maxAmount: 30
+  minInterval: 1
   maxGameTime: 600
 --- !u!114 &916155133
 MonoBehaviour:
@@ -2838,7 +2838,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3340081021084720445, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
-      insertIndex: -1
+      insertIndex: 5
       addedObject: {fileID: 1076194894}
   m_SourcePrefab: {fileID: 100100000, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
 --- !u!4 &1076194892 stripped
@@ -4900,7 +4900,9 @@ MonoBehaviour:
   normalPrefabs:
   - {fileID: 7463463963615974158, guid: e8b707ca338629b4b8fd9d43c8acc4e5, type: 3}
   - {fileID: 7463463963615974158, guid: e4c80a13ea51bd9408e3dcc4b106f4b7, type: 3}
-  specialPrefabs: []
+  - {fileID: 7463463963615974158, guid: ebe24abb3ecbb5e4498b755da3cc939c, type: 3}
+  specialPrefabs:
+  - {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
   chunkSize: 50
   loadRadius: 1
   loadWait: 1

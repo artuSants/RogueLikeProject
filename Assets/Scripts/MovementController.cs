@@ -10,6 +10,7 @@ public class MovementController : MonoBehaviour
     // --- Novas Variáveis ---
     private Rigidbody rb;
     private Vector3 movimentoInput; // Guarda o input do Update
+    private PlayerHealth playerHealth;
 
     // Awake roda antes do Start
     void Awake()
@@ -19,6 +20,7 @@ public class MovementController : MonoBehaviour
         {
             shootController = GetComponent<ShootController>();
         }
+        playerHealth = GetComponent<PlayerHealth>();
         if (rb == null)
         {
             Debug.LogError("MovementController precisa de um Rigidbody no objeto " + gameObject.name);
@@ -40,6 +42,12 @@ public class MovementController : MonoBehaviour
     // FixedUpdate é o único lugar onde se deve aplicar física (movimento de Rigidbody)
    void FixedUpdate()
     {
+        // Se o jogador está morto, impede qualquer movimento
+        if (playerHealth != null && playerHealth.isDead)
+        {
+            if (rb != null) rb.linearVelocity = Vector3.zero;
+            return;
+        }
         // 3. CALCULA A VELOCIDADE ALVO
         // Nós queremos que a velocidade do Rigidbody seja esta:
         Vector3 targetVelocity = movimentoInput * StatsManager.Instance.moveSpeed;

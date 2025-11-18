@@ -23,6 +23,14 @@ public class EnemyAnimation : MonoBehaviour
     public void PlayDeath()
     {
         // Usamos um Bool para "travar" o personagem no estado de morte
-        if (animator) animator.SetBool(deadParam, true); 
+        if (animator)
+        {
+            animator.SetBool(deadParam, true);
+            Debug.Log($"EnemyAnimation: PlayDeath called on {gameObject.name}");
+        }
+        else
+        {
+            Debug.LogWarning($"EnemyAnimation: no Animator found to play death on {gameObject.name}");
+        }
     }
 }

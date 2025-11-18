@@ -7,6 +7,17 @@ public class Projetil : MonoBehaviour
     public string targetTag = "Enemy";
     public float lifeTime = 3f;
     private Coroutine lifeTimeCoroutine;
+    private Vector3 moveDirection = Vector3.forward;
+    
+    // Allow ShootController to set a fixed world-space direction so the projectile
+    // keeps going straight regardless of later rotations of the player.
+    public void SetDirection(Vector3 worldDirection)
+    {
+        moveDirection = worldDirection.normalized;
+        // Align rotation to direction for consistent visuals
+        if (moveDirection.sqrMagnitude > 0.0001f)
+            transform.rotation = Quaternion.LookRotation(moveDirection);
+    }
     void OnEnable()
     {
         // Inicia o timer de vida toda vez que o projétil é ativado
@@ -24,7 +35,8 @@ public class Projetil : MonoBehaviour
 
     void Update()
     {
-        transform.Translate(Vector3.forward * speed * Time.deltaTime);
+        // Move using a fixed world-space direction to avoid re-orientation after spawn
+        transform.position += moveDirection * speed * Time.deltaTime;
     }
     void OnTriggerEnter(Collider other)
     {

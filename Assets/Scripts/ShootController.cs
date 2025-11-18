@@ -16,10 +16,18 @@ public class ShootController : MonoBehaviour
 
     private CharacterAnimation characterAnimation;
     private bool isAiming = false;
+    private PlayerHealth playerHealth;
+    [Header("Aim")]
+    [Tooltip("Seconds to keep the current aim before allowing a target switch (helps stabilize shots at high fire rate)")]
+    public float aimLockDuration = 0.25f;
+    private float aimLockTimer = 0f;
+    [Tooltip("Meters of distance hysteresis required before switching target. New target must be this much closer to replace current.")]
+    public float aimHysteresis = 0.5f;
 
     void Start()
     {
         characterAnimation = GetComponent<CharacterAnimation>();
+        playerHealth = GetComponent<PlayerHealth>();
 
         if (bulletContainer == null)
         {
@@ -34,6 +42,19 @@ public class ShootController : MonoBehaviour
 
     void Update()
     {
+        // If player is dead, stop all aiming/shooting logic
+        if (playerHealth != null && playerHealth.isDead)
+        {
+            if (isAiming)
+            {
+                characterAnimation.SetAiming(false);
+                isAiming = false;
+            }
+            return;
+        }
+
+        // decrement aimLockTimer
+        if (aimLockTimer > 0f) aimLockTimer -= Time.deltaTime;
         if (cooldown > 0f)
         {
             cooldown -= Time.deltaTime;
@@ -42,28 +63,42 @@ public class ShootController : MonoBehaviour
         // --- 1. LÓGICA DE ALVO (VALIDAR ALVO ATUAL) ---
         if (nearestEnemy != null)
         {
-            float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
-            float loseRange = StatsManager.Instance.atkRange + 1.0f; 
-
-            if (!nearestEnemy.activeInHierarchy || distToCurrent > loseRange) 
+            // If the target died, immediately lose the target so we stop aiming
+            EnemyHealth curHealth = nearestEnemy.GetComponent<EnemyHealth>();
+            if (curHealth != null && curHealth.isDead)
             {
-                nearestEnemy = null; // Perde o alvo
+                nearestEnemy = null;
+            }
+            else
+            {
+                float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+                float loseRange = StatsManager.Instance.atkRange + 1.0f; 
+
+                if (!nearestEnemy.activeInHierarchy || distToCurrent > loseRange) 
+                {
+                    nearestEnemy = null; // Perde o alvo
+                }
             }
         }
-
+        
         // --- ENCONTRAR NOVO ALVO ---
-        if (nearestEnemy == null)
-        {
-            UpdateNearestEnemy(); 
-        }
+        UpdateNearestEnemy();
 
         // --- LÓGICA DE ANIMAÇÃO (LIGAR/DESLIGAR MIRA) ---
-        if (nearestEnemy != null && !isAiming)
+        // Only show the aiming pose when the target is actually inside the attack range.
+        bool inAttackRange = false;
+        if (nearestEnemy != null)
+        {
+            float distToTarget = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+            inAttackRange = (distToTarget <= StatsManager.Instance.atkRange);
+        }
+
+        if (inAttackRange && !isAiming)
         {
             characterAnimation.SetAiming(true);
             isAiming = true;
         }
-        else if (nearestEnemy == null && isAiming)
+        else if (!inAttackRange && isAiming)
         {
             characterAnimation.SetAiming(false);
             isAiming = false;
@@ -130,14 +165,31 @@ public class ShootController : MonoBehaviour
             }
         }
 
-        // Range
+        // Range and aim-lock logic
         if (tempNearest != null && nearestDistance <= StatsManager.Instance.atkRange)
         {
-            nearestEnemy = tempNearest;
+            if (nearestEnemy == null)
+            {
+                nearestEnemy = tempNearest;
+                aimLockTimer = aimLockDuration;
+            }
+            else if (nearestEnemy != tempNearest)
+            {
+                // apply hysteresis: only switch if the new target is significantly closer
+                float currentDistance = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+                if (aimLockTimer <= 0f && nearestDistance < currentDistance - aimHysteresis)
+                {
+                    nearestEnemy = tempNearest;
+                    aimLockTimer = aimLockDuration;
+                }
+                // else keep current target until lock expires or candidate is clearly better
+            }
+            // else same target -> nothing to do
         }
         else
         {
             nearestEnemy = null;
+            aimLockTimer = 0f;
         }
     }
 
@@ -159,6 +211,9 @@ public class ShootController : MonoBehaviour
             // 2. POSICIONA o projétil
             bullet.transform.position = spawnPosition;
             bullet.transform.rotation = baseRotation;
+            // Ensure projectile keeps moving in this world-space direction
+            var proj = bullet.GetComponent<Projetil>();
+            if (proj != null) proj.SetDirection(bullet.transform.forward);
             // O 'bullet.SetActive(true)' já foi feito pelo pool
         }
         else
@@ -178,6 +233,8 @@ public class ShootController : MonoBehaviour
                 // 2. POSICIONA o projétil
                 bullet.transform.position = spawnPosition;
                 bullet.transform.rotation = finalRotation;
+                var proj2 = bullet.GetComponent<Projetil>();
+                if (proj2 != null) proj2.SetDirection(bullet.transform.forward);
             }
         }
     }

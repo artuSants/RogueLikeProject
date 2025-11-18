@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3585537667801000939}
   - component: {fileID: 4706898675232097823}
   - component: {fileID: 579810661424186528}
+  - component: {fileID: 251848419484111847}
   - component: {fileID: 3185735086651833609}
   - component: {fileID: 7712548583729015447}
   m_Layer: 6
@@ -78,7 +79,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   stats: {fileID: 11400000, guid: 47fd5614661ee7a4dbeffedd815b48d8, type: 2}
-  characterAnimation: {fileID: 0}
   deathAnimationDuration: 2.3
 --- !u!114 &579810661424186528
 MonoBehaviour:
@@ -93,6 +93,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   stats: {fileID: 11400000, guid: 47fd5614661ee7a4dbeffedd815b48d8, type: 2}
+  rotationSpeed: 720
+  manualRotation: 1
+--- !u!114 &251848419484111847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 764534911598426216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23a19a16efd0fe14a826ae96dfebcf22, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  animator: {fileID: 0}
+  rb: {fileID: 0}
 --- !u!195 &3185735086651833609
 NavMeshAgent:
   m_ObjectHideFlags: 0

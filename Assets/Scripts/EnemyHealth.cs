@@ -26,7 +26,12 @@ public class EnemyHealth : MonoBehaviour
     {
         // Pega componentes uma vez só para economizar performance
         healthBar = GetComponentInChildren<FloatingHealth>();
+        // Tenta pegar o EnemyAnimation no próprio objeto ou nos filhos (muitos prefabs colocam o script no filho)
         enemyAnimation = GetComponent<EnemyAnimation>();
+        if (enemyAnimation == null)
+        {
+            enemyAnimation = GetComponentInChildren<EnemyAnimation>();
+        }
         rb = GetComponent<Rigidbody>();
         col = GetComponent<CapsuleCollider>();
         enemyController = GetComponent<EnemyController>();
@@ -93,10 +98,24 @@ public class EnemyHealth : MonoBehaviour
             rb.isKinematic = true; // DEPOIS desliga a física
         }
 
+        // 3.5 Para o NavMeshAgent se existir (impede que o Agent continue movendo o transform)
+        var agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
+        if (agent != null)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+            agent.enabled = false;
+        }
+
         // 4. TOCA A ANIMAÇÃO
         if (enemyAnimation != null)
         {
             enemyAnimation.PlayDeath();
+            // Também garante que qualquer Root Motion não mova o transform durante a morte
+            if (enemyAnimation.animator != null)
+            {
+                enemyAnimation.animator.applyRootMotion = false;
+            }
         }
 
         // 5. DÁ O XP

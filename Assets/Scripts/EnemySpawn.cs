@@ -10,7 +10,9 @@ public class EnemySpawn : MonoBehaviour
 
     [Header("Configurações de Spawn")]
     private float spawnH = 0.5f;
-    private float spawnB = 2f;
+    // Spawn offset (how far off-screen enemies are placed). Increased to reduce
+    // visible popping near camera edges.
+    private float spawnB = 10f;
     
     [Header("Dificuldade")]
     public int startAmount = 1;

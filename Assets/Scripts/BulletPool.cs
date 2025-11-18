@@ -9,7 +9,7 @@ public class BulletPool : MonoBehaviour
     [Header("Configuração do Pool")]
     public GameObject bulletPrefab;
     [Tooltip("Quantos projéteis criar no início (para evitar 'lag' no primeiro tiro).")]
-    public int initialPoolSize = 50;
+    public int initialPoolSize = 100;
 
     // A "piscina" que guarda os projéteis inativos
     private Queue<GameObject> pool = new Queue<GameObject>();
@@ -50,6 +50,17 @@ public class BulletPool : MonoBehaviour
         {
             // Pega um projétil da fila
             GameObject bullet = pool.Dequeue();
+            // Reset common state before activating to avoid visual glitches
+            bullet.transform.localRotation = Quaternion.identity;
+            bullet.transform.localPosition = Vector3.zero; // container-local reset is safe
+            var rb = bullet.GetComponent<Rigidbody>();
+            if (rb != null)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+                rb.rotation = Quaternion.identity;
+                rb.Sleep();
+            }
             bullet.SetActive(true); // Ativa!
             return bullet;
         }
