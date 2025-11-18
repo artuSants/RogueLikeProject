@@ -60,10 +60,9 @@ public class EnemyController : MonoBehaviour
             }
             else
             {
-                // Not on NavMesh yet — keep disabled and try enabling later
+                // Not on NavMesh yet — keep disabled and try enabling later (no immediate warning)
                 navMeshAgent.enabled = false;
                 StartCoroutine(TryEnableAgentLater());
-                Debug.LogWarning($"EnemyController: NavMesh not found near spawn for '{gameObject.name}'. Will retry enabling agent.");
             }
         }
     }
