@@ -4,59 +4,62 @@ using System.Collections;
 public class EnemyHealth : MonoBehaviour
 {
     [Header("Dados do Inimigo")]
-    public EnemyStatsSO stats; // ARRASTE O DATA AQUI NO PREFAB
+    public EnemyStatsSO stats;
 
-    // Variáveis de controle runtime
+    [Header("Configurações de Morte")]
+    public float deathAnimationDuration = 2.3f;
+
+    // --- Variáveis de Controle ---
     private float currentHealth;
     private FloatingHealth healthBar;
-    public EnemyAnimation characterAnimation;
-    public float deathAnimationDuration = 2.3f;
-    private bool isDead = false;
+    private EnemyAnimation enemyAnimation;
+    
+    // MUDANÇA: Tornamos 'isDead' público para o script de mira checar
+    public bool isDead { get; private set; } = false;
+
+    // MUDANÇA: Pegamos todos os componentes no Awake
+    private Rigidbody rb;
+    private CapsuleCollider col;
+    private EnemyController enemyController;
 
     private void Awake()
     {
+        // Pega componentes uma vez só para economizar performance
         healthBar = GetComponentInChildren<FloatingHealth>();
-        
-        // MUDANÇA: Pegamos a referência aqui, uma vez só
-        characterAnimation = GetComponent<EnemyAnimation>();
+        enemyAnimation = GetComponent<EnemyAnimation>();
+        rb = GetComponent<Rigidbody>();
+        col = GetComponent<CapsuleCollider>();
+        enemyController = GetComponent<EnemyController>();
     }
 
+    // OnEnable é chamado TODA VEZ que o zumbi sai do Pool
     void OnEnable()
     {
         if (stats == null)
         {
-            Debug.LogError("Faltou atribuir o EnemyStatsSO no inimigo: " + gameObject.name);
+            Debug.LogError("Faltou o EnemyStatsSO no inimigo: " + gameObject.name);
             return;
         }
 
-        // Inicializa a vida baseada no ScriptableObject
+        // --- SEÇÃO DE RESET (A MAIS IMPORTANTE) ---
         currentHealth = stats.maxHealth;
         isDead = false;
 
+        // Resetar Componentes Físicos/Lógicos
+        if(enemyController != null) enemyController.enabled = true;
+        if(col != null) col.enabled = true;
+        if(rb != null) rb.isKinematic = false; // "Ressuscita" a física
+
+        // Atualiza a Barra de Vida
         if (healthBar != null)
         {
             healthBar.UpdateHealthBar(currentHealth, stats.maxHealth);
         }
-
-        // 1. Re-liga o script de movimento
-        GetComponent<EnemyController>().enabled = true;
-
-        // 2. Re-liga o colisor
-        CapsuleCollider col = GetComponent<CapsuleCollider>();
-        if (col != null) 
-            col.enabled = true;
-
-        // 3. Devolve o controle para a física (DESLIGA o Kinematic)
-        Rigidbody rb = GetComponent<Rigidbody>();
-        if (rb != null) 
-            rb.isKinematic = false;
     }
-
-    // Start removido pois a lógica já está no Awake/OnEnable
 
     public void TakeDamage(float amount)
     {
-        if (isDead) return;
+        if (isDead) return; // Se já está morrendo, ignora
 
         currentHealth -= amount;
 
@@ -67,49 +70,43 @@ public class EnemyHealth : MonoBehaviour
 
         if (currentHealth <= 0)
         {
+            // Trava para não chamar a corrotina várias vezes
             isDead = true;
             StartCoroutine(DieSequence());
         }
     }
+
+    // A Corrotina de Morte com a ORDEM CORRETA
     private IEnumerator DieSequence()
     {
-        // 1. Pega as referências
-        Rigidbody rb = GetComponent<Rigidbody>();
-        CapsuleCollider col = GetComponent<CapsuleCollider>();
+        // 1. DESLIGA A IA IMEDIATAMENTE
+        if(enemyController != null) enemyController.enabled = false;
 
-        // 2. Zera a velocidade (ANTES de mudar o Kinematic)
-        if (rb != null) 
-        {
-            rb.linearVelocity = Vector3.zero;
-        }
-
-        // 3. Tira o controle da física (LIGA o Kinematic)
-        if (rb != null) 
-        {
-            rb.isKinematic = true;
-        }
-
-        // 4. Desliga o colisor
+        // 2. DESLIGA O COLISOR
         if (col != null) col.enabled = false;
 
-        // 5. Chama a animação
-        if (characterAnimation != null)
+        // 3. PARA O MOVIMENTO (FÍSICA)
+        // (A ordem aqui é crucial)
+        if (rb != null) 
         {
-            characterAnimation.PlayDeath();
+            rb.linearVelocity = Vector3.zero; // Zera a velocidade
+            rb.isKinematic = true; // DEPOIS desliga a física
         }
 
-        // 6. Desativa o script de movimento
-        GetComponent<EnemyController>().enabled = false;
+        // 4. TOCA A ANIMAÇÃO
+        if (enemyAnimation != null)
+        {
+            enemyAnimation.PlayDeath();
+        }
 
-        // 7. Dá o XP
+        // 5. DÁ O XP
         if (LevelSystem.Instance != null)
             LevelSystem.Instance.GainExp(stats.expOnDeath);
 
-        // 8. Espera
+        // 6. ESPERA A ANIMAÇÃO
         yield return new WaitForSeconds(deathAnimationDuration);
 
-        // 9. Retorna ao Pool
+        // 7. DEVOLVE AO POOL
         EnemyPool.Instance.ReturnEnemy(gameObject);
     }
-    
 }

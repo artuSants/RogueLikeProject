@@ -103,20 +103,28 @@ public class ShootController : MonoBehaviour
     }// Esta é a função que você começou a escrever, mas otimizada
     void UpdateNearestEnemy()
     {
-        // A função LENTA que agora só roda de vez em quando
         GameObject[] allObj = GameObject.FindGameObjectsWithTag("Enemy");
 
-        float nearestDistance = Mathf.Infinity; // Começa com uma distância "infinita"
+        float nearestDistance = Mathf.Infinity;
         GameObject tempNearest = null;
 
-        // Loop para encontrar o mais próximo
         foreach (GameObject enemy in allObj)
         {
+            // --- ADICIONAMOS ESTA CHECAGEM ---
+            // Tenta pegar o script de vida do inimigo
+            EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+            
+            // Se o inimigo não tiver vida, ou JÁ ESTIVER MORTO, pule para o próximo
+            if (health == null || health.isDead)
+            {
+                continue; // Ignora este inimigo
+            }
+            // ------------------------------------
+
             float distance = Vector3.Distance(transform.position, enemy.transform.position);
 
             if (distance < nearestDistance)
             {
-                // Se este inimigo for mais próximo, salva ele
                 nearestDistance = distance;
                 tempNearest = enemy;
             }
