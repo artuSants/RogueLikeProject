@@ -164,13 +164,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
   bDamage: 20
-  fireRate: 5
+  fireRate: 1
   atkRange: 15
-  bulletAmount: 5
+  bulletAmount: 1
   angleSpacing: 6
   maxHealth: 50
   currentHealth: 0
-  moveSpeed: 20
+  moveSpeed: 15
 --- !u!1001 &53487240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -628,6 +628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   bulletPrefab: {fileID: 9213048038992853456, guid: f3a06f815e2c9ea45a2002a42eccd638, type: 3}
   initialPoolSize: 50
+  maxPoolSize: 500
 --- !u!1 &185234695
 GameObject:
   m_ObjectHideFlags: 0
@@ -2060,7 +2061,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 0:00
+  m_text: 00:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2671,6 +2672,13 @@ MonoBehaviour:
   optionCard1: {fileID: 1996897426}
   optionCard2: {fileID: 822648343}
   optionCard3: {fileID: 519760911}
+  increaseHp: 20
+  IncreaseBulletValue: 1
+  increaseSpeed: 2
+  increaseFireRate: 0.5
+  increaseBulletDamage: 10
+  increaseAtkRange: 2
+  increaseEXP: 0.5
   allUpgrades:
   - {fileID: 11400000, guid: 61edb8d81261b8a4f83bb5345650be6b, type: 2}
   - {fileID: 11400000, guid: bec1c5f94e48252429a0e0868111c88c, type: 2}

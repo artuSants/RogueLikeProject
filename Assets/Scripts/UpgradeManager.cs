@@ -17,18 +17,26 @@ public class UpgradeManager : MonoBehaviour
     public Button optionCard1;
     public Button optionCard2;
     public Button optionCard3;
-    
+
     // Referências de texto/imagem DENTRO dos cartões
     // (Você precisará de 3 conjuntos - este é só para o Cartão 1)
     // public TextMeshProUGUI option1_Name;
     // public TextMeshProUGUI option1_Desc;
     // public Image option1_Icon;
     // (Repita para option2 e option3)
+    [Header("Incremento de Status")]
+    public float increaseHp = 20f;
+    public int IncreaseBulletValue = 1;
+    public float increaseSpeed = 2f;
+    public float increaseFireRate = 1f;
+    public float increaseBulletDamage = 10f;
+    public float increaseAtkRange = 2f;
+    public float increaseEXP = 0.5f;
 
     [Header("Pool de Melhorias")]
     [Tooltip("Arraste TODOS os seus 6 'ScriptableUpgrade' assets para cá.")]
     public List<ScriptableUpgrade> allUpgrades;
-    
+
     // Lista privada para guardar as 3 opções atuais
     private List<ScriptableUpgrade> currentOptions;
 
@@ -49,11 +57,11 @@ public class UpgradeManager : MonoBehaviour
     public void ShowUpgradeScreen()
     {
         // 1. Pausa o jogo
-        Time.timeScale = 0f; 
-        
+        Time.timeScale = 0f;
+
         // 2. Pega 3 melhorias aleatórias e únicas
         currentOptions = GetRandomUpgrades(3);
-        
+
         // 3. Atualiza a UI dos 3 cartões
         // (Isso é simplificado. Você precisará atualizar texto e imagens)
         UpdateOptionCard(optionCard1, currentOptions[0], 0);
@@ -72,7 +80,7 @@ public class UpgradeManager : MonoBehaviour
         // Cria uma cópia da lista
         List<ScriptableUpgrade> availableUpgrades = new List<ScriptableUpgrade>();
 
-        foreach(ScriptableUpgrade upgrade in allUpgrades)
+        foreach (ScriptableUpgrade upgrade in allUpgrades)
         {
             bool isMaxedOut = false;
 
@@ -88,14 +96,14 @@ public class UpgradeManager : MonoBehaviour
                     break;
 
             }
-            if(isMaxedOut == false)
+            if (isMaxedOut == false)
             {
                 availableUpgrades.Add(upgrade);
             }
-        }        
+        }
         // Aleatoriza a ordem da lista (usando Linq)
         availableUpgrades = availableUpgrades.OrderBy(x => Random.value).ToList();
-        
+
         // Pega os primeiros 'count' itens da lista aleatorizada
         return availableUpgrades.Take(count).ToList();
     }
@@ -109,19 +117,19 @@ public class UpgradeManager : MonoBehaviour
         // Vamos encontrar os filhos PELO NOME, como na sua Hierarquia
 
         Transform cardTransform = cardButton.transform;
-        
+
         // 1. Encontra o objeto 'upgradeName' e seu componente de texto
         TextMeshProUGUI nameText = cardTransform.Find("upgradeName").GetComponent<TextMeshProUGUI>();
-        
+
         // 2. Encontra o objeto 'description' e seu componente de texto
         TextMeshProUGUI descText = cardTransform.Find("description").GetComponent<TextMeshProUGUI>();
-        
+
         // 3. Encontra o objeto 'Image' e seu componente de Imagem
         Image iconImage = cardTransform.Find("Image").GetComponent<Image>();
 
 
         // --- ATUALIZA A UI ---
-        
+
         // Atualiza o Nome
         if (nameText != null)
         {
@@ -146,7 +154,7 @@ public class UpgradeManager : MonoBehaviour
         if (iconImage != null)
         {
             iconImage.sprite = upgrade.icon;
-            
+
             // Opcional: esconde o ícone se não houver sprite
             iconImage.enabled = (upgrade.icon != null);
         }
@@ -168,57 +176,57 @@ public class UpgradeManager : MonoBehaviour
     {
         // 1. Pega a melhoria que foi escolhida
         ScriptableUpgrade chosenUpgrade = currentOptions[optionIndex];
-        
+
         // 2. Aplica a lógica da melhoria
         ApplyUpgrade(chosenUpgrade.type);
-        
+
         // 3. Esconde o painel
         upgradePanel.SetActive(false);
-        
+
         // 4. Despausa o jogo
-        Time.timeScale = 1f; 
+        Time.timeScale = 1f;
     }
-    
+
     /// <summary>
     /// A lógica principal - o que cada melhoria FAZ
     /// </summary>
     private void ApplyUpgrade(UpgradeType type)
     {
         Debug.Log("Aplicando Melhoria: " + type.ToString());
-        
+
         switch (type)
         {
             case UpgradeType.IncreaseMoveSpeed:
                 // Você precisará expor 'moveSpeed' no seu MovementController
-                StatsManager.Instance.moveSpeed += 2f; 
+                StatsManager.Instance.moveSpeed += increaseSpeed;
                 break;
-                
+
             case UpgradeType.IncreaseFireRate:
-                StatsManager.Instance.fireRate += 1f; // Aumenta 0.5 tiros/seg
+                StatsManager.Instance.fireRate += increaseFireRate; // Aumenta 0.5 tiros/seg
                 break;
-                
+
             case UpgradeType.IncreaseDamage:
                 // Você precisará expor 'damage' no seu Projetil
                 // (Isso é mais complexo, pode exigir um script 'StatsManager')
-                StatsManager.Instance.bDamage += 10f; // Cuidado aqui!
+                StatsManager.Instance.bDamage += increaseBulletDamage; // Cuidado aqui!
                 break;
-                
+
             case UpgradeType.IncreaseHealth:
-                StatsManager.Instance.maxHealth += 20f; // Aumenta a vida máxima
-                StatsManager.Instance.currentHealth += 20f; // Cura o jogador
+                StatsManager.Instance.maxHealth += increaseHp; // Aumenta a vida máxima
+                StatsManager.Instance.currentHealth += increaseHp; // Cura o jogador
                 playerHealth.healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
                 break;
-                
+
             case UpgradeType.IncreaseRange:
-                StatsManager.Instance.atkRange += 2f; // Aumenta o alcance
+                StatsManager.Instance.atkRange += increaseAtkRange; // Aumenta o alcance
                 break;
-                
+
             case UpgradeType.IncreaseExpGain:
                 // Você precisará adicionar um multiplicador no LevelSystem
-                LevelSystem.Instance.expGainMultiplier += 0.5f;
+                LevelSystem.Instance.expGainMultiplier += increaseEXP;
                 break;
-            case UpgradeType.IncreaseBulletAmount:                
-                StatsManager.Instance.bulletAmount += 1;
+            case UpgradeType.IncreaseBulletAmount:
+                StatsManager.Instance.bulletAmount += IncreaseBulletValue;
                 break;
         }
     }
