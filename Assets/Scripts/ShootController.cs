@@ -14,8 +14,20 @@ public class ShootController : MonoBehaviour
     [Header("Configurações da Mira")]
     public GameObject nearestEnemy = null;
 
+    private CharacterAnimation characterAnimation;
+    private bool isAiming = false;
+    private PlayerHealth playerHealth;
+    [Header("Aim")]
+    [Tooltip("Seconds to keep the current aim before allowing a target switch (helps stabilize shots at high fire rate)")]
+    public float aimLockDuration = 0.25f;
+    private float aimLockTimer = 0f;
+    [Tooltip("Meters of distance hysteresis required before switching target. New target must be this much closer to replace current.")]
+    public float aimHysteresis = 0.5f;
+
     void Start()
     {
+        characterAnimation = GetComponent<CharacterAnimation>();
+        playerHealth = GetComponent<PlayerHealth>();
 
         if (bulletContainer == null)
         {
@@ -30,36 +42,78 @@ public class ShootController : MonoBehaviour
 
     void Update()
     {
+        // If player is dead, stop all aiming/shooting logic
+        if (playerHealth != null && playerHealth.isDead)
+        {
+            if (isAiming)
+            {
+                characterAnimation.SetAiming(false);
+                isAiming = false;
+            }
+            return;
+        }
+
+        // decrement aimLockTimer
+        if (aimLockTimer > 0f) aimLockTimer -= Time.deltaTime;
         if (cooldown > 0f)
         {
             cooldown -= Time.deltaTime;
         }
 
-        // --- 1. LÓGICA DE ALVO ---
-        // Primeiro, valida o alvo ATUAL
+        // --- 1. LÓGICA DE ALVO (VALIDAR ALVO ATUAL) ---
         if (nearestEnemy != null)
         {
-            // O alvo morreu ou saiu do alcance?
-            float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
-            
-            // Note a verificação '!nearestEnemy.activeInHierarchy'
-            if (!nearestEnemy.activeInHierarchy || distToCurrent > StatsManager.Instance.atkRange)
+            // If the target died, immediately lose the target so we stop aiming
+            EnemyHealth curHealth = nearestEnemy.GetComponent<EnemyHealth>();
+            if (curHealth != null && curHealth.isDead)
             {
-                nearestEnemy = null; // Perde o alvo
+                nearestEnemy = null;
+            }
+            else
+            {
+                float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+                float loseRange = StatsManager.Instance.atkRange + 1.0f; 
+
+                if (!nearestEnemy.activeInHierarchy || distToCurrent > loseRange) 
+                {
+                    nearestEnemy = null; // Perde o alvo
+                }
             }
         }
+        
+        // --- ENCONTRAR NOVO ALVO ---
+        UpdateNearestEnemy();
 
-        // Se não temos um alvo (ou perdemos o anterior), TENTE encontrar um novo.
-        if (nearestEnemy == null)
-        {
-            // Só chama a função cara UMA VEZ e SÓ QUANDO PRECISO
-            UpdateNearestEnemy(); 
-        }
-
-        // --- 2. LÓGICA DE TIRO ---
-        // Se, depois de tudo, temos um alvo válido...
+        // --- LÓGICA DE ANIMAÇÃO (LIGAR/DESLIGAR MIRA) ---
+        // Only show the aiming pose when the target is actually inside the attack range.
+        bool inAttackRange = false;
         if (nearestEnemy != null)
         {
+            float distToTarget = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+            inAttackRange = (distToTarget <= StatsManager.Instance.atkRange);
+        }
+
+        if (inAttackRange && !isAiming)
+        {
+            characterAnimation.SetAiming(true);
+            isAiming = true;
+        }
+        else if (!inAttackRange && isAiming)
+        {
+            characterAnimation.SetAiming(false);
+            isAiming = false;
+        }
+
+        // --- 2. LÓGICA DE TIRO E VELOCIDADE DE ANIMAÇÃO ---
+        if (nearestEnemy != null)
+        {
+            // Pega a cadência atual
+            float currentFireRate = StatsManager.Instance.fireRate;
+
+            // NOVO: Envia a cadência para o Animator CADA FRAME
+            // (Se o jogador pegar um upgrade, a animação acelera em tempo real)
+            characterAnimation.UpdateFireRate(currentFireRate);
+
             // Mira
             Vector3 lookDirection = nearestEnemy.transform.position - transform.position;
             lookDirection.y = 0;
@@ -70,40 +124,72 @@ public class ShootController : MonoBehaviour
             if (cooldown <= 0f)
             {
                 Disparar();
-                cooldown = 1f / StatsManager.Instance.fireRate;
+                // Usamos a variável local para garantir a sincronia
+                cooldown = 1f / currentFireRate; 
             }
         }
-    }
-    // Esta é a função que você começou a escrever, mas otimizada
+        else
+        {
+            // NOVO: Se não estamos mirando, resetamos a velocidade da animação
+            // para o padrão (1), caso contrário ela ficaria "presa" na
+            // velocidade do último tiro.
+            characterAnimation.UpdateFireRate(1f);
+        }
+    }// Esta é a função que você começou a escrever, mas otimizada
     void UpdateNearestEnemy()
     {
-        // A função LENTA que agora só roda de vez em quando
         GameObject[] allObj = GameObject.FindGameObjectsWithTag("Enemy");
 
-        float nearestDistance = Mathf.Infinity; // Começa com uma distância "infinita"
+        float nearestDistance = Mathf.Infinity;
         GameObject tempNearest = null;
 
-        // Loop para encontrar o mais próximo
         foreach (GameObject enemy in allObj)
         {
+            // --- ADICIONAMOS ESTA CHECAGEM ---
+            // Tenta pegar o script de vida do inimigo
+            EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+            
+            // Se o inimigo não tiver vida, ou JÁ ESTIVER MORTO, pule para o próximo
+            if (health == null || health.isDead)
+            {
+                continue; // Ignora este inimigo
+            }
+            // ------------------------------------
+
             float distance = Vector3.Distance(transform.position, enemy.transform.position);
 
             if (distance < nearestDistance)
             {
-                // Se este inimigo for mais próximo, salva ele
                 nearestDistance = distance;
                 tempNearest = enemy;
             }
         }
 
-        // Range
+        // Range and aim-lock logic
         if (tempNearest != null && nearestDistance <= StatsManager.Instance.atkRange)
         {
-            nearestEnemy = tempNearest;
+            if (nearestEnemy == null)
+            {
+                nearestEnemy = tempNearest;
+                aimLockTimer = aimLockDuration;
+            }
+            else if (nearestEnemy != tempNearest)
+            {
+                // apply hysteresis: only switch if the new target is significantly closer
+                float currentDistance = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+                if (aimLockTimer <= 0f && nearestDistance < currentDistance - aimHysteresis)
+                {
+                    nearestEnemy = tempNearest;
+                    aimLockTimer = aimLockDuration;
+                }
+                // else keep current target until lock expires or candidate is clearly better
+            }
+            // else same target -> nothing to do
         }
         else
         {
             nearestEnemy = null;
+            aimLockTimer = 0f;
         }
     }
 
@@ -115,6 +201,7 @@ public class ShootController : MonoBehaviour
         Vector3 spawnPosition = mira.position;
         Quaternion baseRotation = mira.rotation;
 
+
         if (amount == 1)
         {
             // 1. PEDE um projétil ao pool
@@ -124,6 +211,9 @@ public class ShootController : MonoBehaviour
             // 2. POSICIONA o projétil
             bullet.transform.position = spawnPosition;
             bullet.transform.rotation = baseRotation;
+            // Ensure projectile keeps moving in this world-space direction
+            var proj = bullet.GetComponent<Projetil>();
+            if (proj != null) proj.SetDirection(bullet.transform.forward);
             // O 'bullet.SetActive(true)' já foi feito pelo pool
         }
         else
@@ -143,6 +233,8 @@ public class ShootController : MonoBehaviour
                 // 2. POSICIONA o projétil
                 bullet.transform.position = spawnPosition;
                 bullet.transform.rotation = finalRotation;
+                var proj2 = bullet.GetComponent<Projetil>();
+                if (proj2 != null) proj2.SetDirection(bullet.transform.forward);
             }
         }
     }

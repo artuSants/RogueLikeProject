@@ -18,6 +18,7 @@ public class DynamicChunkLoader : MonoBehaviour
     [Header("Configurações do Mundo")]
     public float chunkSize = 50f;
     public int loadRadius = 2;
+    public float loadWait = 1f;
 
     [Header("Regras de Spawn Especial")]
     [Tooltip("Quantos 'chunks' de distância o jogador precisa andar para poder aparecer outro especial.")]
@@ -130,7 +131,7 @@ public class DynamicChunkLoader : MonoBehaviour
         if (spawnedSomethingNew && navMeshSurface != null)
         {
             // Espera mais um frame para garantir que tudo se posicionou
-            yield return new WaitForSeconds(3f); 
+            yield return new WaitForSeconds(loadWait); 
             
             NavMeshData navData = navMeshSurface.navMeshData;
             AsyncOperation op = navMeshSurface.UpdateNavMesh(navData);

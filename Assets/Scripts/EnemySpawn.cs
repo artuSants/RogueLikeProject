@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 using System.Collections;
 
 public class EnemySpawn : MonoBehaviour
@@ -10,7 +11,9 @@ public class EnemySpawn : MonoBehaviour
 
     [Header("Configurações de Spawn")]
     private float spawnH = 0.5f;
-    private float spawnB = 2f;
+    // Spawn offset (how far off-screen enemies are placed). Increased to reduce
+    // visible popping near camera edges.
+    private float spawnB = 10f;
     
     [Header("Dificuldade")]
     public int startAmount = 1;
@@ -51,9 +54,21 @@ public class EnemySpawn : MonoBehaviour
                     
                     if (enemy == null) continue;
 
-                    enemy.transform.position = spawnPos;
-                    enemy.transform.rotation = Quaternion.identity;
-                    enemy.SetActive(true);
+                    // Try to place the enemy directly on the NavMesh before activating.
+                    NavMeshHit nmHit;
+                    float sampleRadius = 6f;
+                    if (NavMesh.SamplePosition(spawnPos, out nmHit, sampleRadius, NavMesh.AllAreas))
+                    {
+                        enemy.transform.position = nmHit.position;
+                        enemy.transform.rotation = Quaternion.identity;
+                        enemy.SetActive(true);
+                    }
+                    else
+                    {
+                        // Couldn't find NavMesh immediately — deactivate and try to place later.
+                        enemy.SetActive(false);
+                        StartCoroutine(PlaceEnemyWhenNavMeshAvailable(enemy, spawnPos));
+                    }
                 }
             }
         }
@@ -111,5 +126,39 @@ public class EnemySpawn : MonoBehaviour
                 break;
         }
         return new Vector3(spawnX, spawnH, spawnZ);
+    }
+
+    private IEnumerator PlaceEnemyWhenNavMeshAvailable(GameObject enemy, Vector3 desiredPos)
+    {
+        int attempts = 12; // try more times before giving up
+        float delay = 0.25f;
+        float tryRadius = 6f;
+
+        for (int i = 0; i < attempts; i++)
+        {
+            yield return new WaitForSeconds(delay);
+
+            if (enemy == null) yield break;
+
+            NavMeshHit hit;
+            if (NavMesh.SamplePosition(desiredPos, out hit, tryRadius, NavMesh.AllAreas))
+            {
+                enemy.transform.position = hit.position;
+                enemy.transform.rotation = Quaternion.identity;
+                enemy.SetActive(true);
+                yield break;
+            }
+
+            // Expand search radius slightly each attempt
+            tryRadius += 4f;
+        }
+
+        // Couldn't place on NavMesh after retries: return to pool to avoid activating agent off-navmesh
+        Debug.LogWarning($"EnemySpawn: failed to place '{enemy.name}' on NavMesh after {attempts} retries; returning to pool.");
+        if (enemy != null)
+        {
+            // Return the enemy to the pool so it can be reused later
+            EnemyPool.Instance.ReturnEnemy(enemy);
+        }
     }
 }

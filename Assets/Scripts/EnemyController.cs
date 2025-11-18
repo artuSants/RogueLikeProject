@@ -9,11 +9,19 @@ public class EnemyController : MonoBehaviour
     private Transform target;
     
     // Variáveis internas para a lógica de aceleração
-    private float currentSpeed; 
-    private float maxSpeed = 15f; // Você pode por isso no SO se quiser também
-    private float increase = 0.5f;
+    private float currentSpeed;
+    [Header("Acceleration")]
+    [Tooltip("Time in seconds it takes to ramp from baseMoveSpeed to maxSpeed")]
+    public float accelTime = 3f;
+    [Tooltip("If true, set NavMeshAgent.acceleration and let the agent handle speed smoothing. Otherwise we lerp currentSpeed manually.")]
+    public bool useAgentAcceleration = false;
 
     private NavMeshAgent navMeshAgent;
+    [Header("Movement")]
+    [Tooltip("Degrees per second the enemy can rotate to face the target")]
+    public float rotationSpeed = 720f;
+    [Tooltip("If true, use NavMeshAgent rotation disabled and rotate manually for smoother control")]
+    public bool manualRotation = true;
 
     void Awake()
     {
@@ -22,6 +30,11 @@ public class EnemyController : MonoBehaviour
         if(p != null) target = p.transform;
         
         navMeshAgent = GetComponent<NavMeshAgent>();
+        if (navMeshAgent != null && manualRotation)
+        {
+            // We'll handle rotation manually so we can control speed and avoid slow agent turn
+            navMeshAgent.updateRotation = false;
+        }
     }
 
     void OnEnable()
@@ -34,23 +47,105 @@ public class EnemyController : MonoBehaviour
 
         if (navMeshAgent != null)
         {
-            navMeshAgent.enabled = false;
+            // Try to place the agent onto the NavMesh before enabling it. If the
+            // transform is not close enough to the NavMesh, enabling the agent
+            // causes the runtime error: "Failed to create agent because it is not close enough to the NavMesh"
+            NavMeshHit hit;
+            const float sampleRange = 2.0f;
+            if (NavMesh.SamplePosition(transform.position, out hit, sampleRange, NavMesh.AllAreas))
+            {
+                navMeshAgent.Warp(hit.position);
+                navMeshAgent.enabled = true;
+                navMeshAgent.speed = currentSpeed;
+            }
+            else
+            {
+                // Not on NavMesh yet — keep disabled and try enabling later (no immediate warning)
+                navMeshAgent.enabled = false;
+                StartCoroutine(TryEnableAgentLater());
+            }
         }
+    }
+
+    private System.Collections.IEnumerator TryEnableAgentLater()
+    {
+        int attempts = 8;
+        float delay = 0.25f;
+        for (int i = 0; i < attempts; i++)
+        {
+            yield return new WaitForSeconds(delay);
+            if (navMeshAgent == null) yield break;
+
+            NavMeshHit hit;
+            // Try a slightly larger radius when retrying
+            if (NavMesh.SamplePosition(transform.position, out hit, 6f, NavMesh.AllAreas))
+            {
+                navMeshAgent.Warp(hit.position);
+                navMeshAgent.enabled = true;
+                navMeshAgent.speed = currentSpeed;
+                yield break;
+            }
+        }
+
+        Debug.LogWarning($"EnemyController: failed to enable NavMeshAgent after retries for '{gameObject.name}'. Enemy will remain non-navmesh.");
     }
 
     void Update()
     {
         if (target == null || navMeshAgent == null || stats == null) return;
 
-        if (navMeshAgent.enabled)
+        if (navMeshAgent.enabled && navMeshAgent.isOnNavMesh)
         {
             navMeshAgent.SetDestination(target.position);
-            navMeshAgent.speed = currentSpeed; // Aplica a velocidade atualizada
+            if (useAgentAcceleration)
+            {
+                // Let the agent accelerate towards the target speed using its built-in acceleration
+                navMeshAgent.speed = stats.maxSpeed;
+                // compute a sensible acceleration if accelTime > 0
+                if (accelTime > 0f)
+                {
+                    float neededAccel = Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed) / Mathf.Max(0.01f, accelTime);
+                    navMeshAgent.acceleration = neededAccel;
+                }
+            }
+            else
+            {
+                // Smoothly move currentSpeed toward stats.maxSpeed over accelTime seconds
+                if (accelTime > 0f)
+                {
+                    float deltaPerSecond = Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed) / accelTime;
+                    currentSpeed = Mathf.MoveTowards(currentSpeed, stats.maxSpeed, deltaPerSecond * Time.deltaTime);
+                }
+                else
+                {
+                    currentSpeed = stats.maxSpeed;
+                }
+
+                navMeshAgent.speed = currentSpeed; // Aplica a velocidade atualizada
+            }
+            // Smooth rotation: prefer agent velocity (movement direction), fallback to vector to target
+            if (manualRotation)
+            {
+                Vector3 desiredDir = navMeshAgent.velocity.sqrMagnitude > 0.01f ? navMeshAgent.velocity : (target.position - transform.position);
+                desiredDir.y = 0f;
+                if (desiredDir.sqrMagnitude > 0.0001f)
+                {
+                    Quaternion desiredRot = Quaternion.LookRotation(desiredDir);
+                    transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredRot, rotationSpeed * Time.deltaTime);
+                }
+            }
         }
         else
         {
-            // Lógica fora do Navmesh
-            transform.LookAt(target);
+            // Lógica fora do Navmesh: use rotação suave em vez de LookAt para controle de velocidade
+            Vector3 desiredDir = (target.position - transform.position);
+            desiredDir.y = 0f;
+            if (desiredDir.sqrMagnitude > 0.0001f)
+            {
+                Quaternion desiredRot = Quaternion.LookRotation(desiredDir);
+                transform.rotation = Quaternion.RotateTowards(transform.rotation, desiredRot, rotationSpeed * Time.deltaTime);
+            }
+
             transform.Translate(Vector3.forward * currentSpeed * Time.deltaTime);
 
             // Tenta encontrar o Navmesh
@@ -63,9 +158,15 @@ public class EnemyController : MonoBehaviour
         }
 
         // Aumenta a velocidade localmente (sem alterar o arquivo original)
-        if (currentSpeed < maxSpeed)
+        // If not using agent acceleration and not already at max, continue to ensure we approach max speed
+        if (!useAgentAcceleration && stats != null)
         {
-            currentSpeed += increase * Time.deltaTime;
+            if (currentSpeed < stats.maxSpeed)
+            {
+                // MoveTowards above already updates currentSpeed while agent.enabled; this is a safety for the fallback path
+                float deltaPerSecond = (accelTime > 0f) ? Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed) / accelTime : Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed);
+                currentSpeed = Mathf.MoveTowards(currentSpeed, stats.maxSpeed, deltaPerSecond * Time.deltaTime);
+            }
         }
     }
 
