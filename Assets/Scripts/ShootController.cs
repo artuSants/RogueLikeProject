@@ -7,6 +7,10 @@ public class ShootController : MonoBehaviour
     public Transform mira; // Ponto de disparo da bala
     public Transform bulletContainer;
 
+    [Header("Sons")]
+    public AudioSource audioSource; // Arraste o AudioSource aqui
+    public AudioClip shootSound;
+
     [Header("Configurações de Tiro")]
     [Tooltip("Quantos tiros por segundo.")]
     private float cooldown;
@@ -201,6 +205,11 @@ public class ShootController : MonoBehaviour
         Vector3 spawnPosition = mira.position;
         Quaternion baseRotation = mira.rotation;
 
+        if (audioSource != null && shootSound != null)
+        {
+            // PlayOneShot permite vários sons de tiro rápidos sem cortar
+            audioSource.PlayOneShot(shootSound); 
+        }
 
         if (amount == 1)
         {

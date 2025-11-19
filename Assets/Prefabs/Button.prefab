@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 4228400595964741948}
   - component: {fileID: 2461592602019432729}
   - component: {fileID: 4116339543374187952}
+  - component: {fileID: -3648705056039612680}
   m_Layer: 5
   m_Name: Button
   m_TagString: Restart
@@ -257,3 +258,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &-3648705056039612680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040511952497806461}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce64aaf91be1fae4b90a71ee504606f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIButtonSound
+  audioSource: {fileID: 0}
+  hoverSound: {fileID: 8300000, guid: 015bee46745658f479bcbf91f7d1c7f0, type: 3}
+  clickSound: {fileID: 8300000, guid: 32c96740bb8b0e34c88177b4a0b00870, type: 3}
