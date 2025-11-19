@@ -11,6 +11,7 @@ public class EnemyHealth : MonoBehaviour
 
     // --- Variáveis de Controle ---
     private float currentHealth;
+    private float effectiveMaxHealth;
     private FloatingHealth healthBar;
     private EnemyAnimation enemyAnimation;
     
@@ -45,9 +46,16 @@ public class EnemyHealth : MonoBehaviour
             Debug.LogError("Faltou o EnemyStatsSO no inimigo: " + gameObject.name);
             return;
         }
+        // Compute effective max health using global scaling (keeps ScriptableObject unchanged)
+        float multiplier = 1f;
+        if (StatsManager.Instance != null)
+        {
+            multiplier = StatsManager.Instance.GetEnemyHealthMultiplier();
+        }
+        effectiveMaxHealth = stats.maxHealth * multiplier;
 
         // --- SEÇÃO DE RESET (A MAIS IMPORTANTE) ---
-        currentHealth = stats.maxHealth;
+        currentHealth = effectiveMaxHealth;
         isDead = false;
 
         // Resetar Componentes Físicos/Lógicos
@@ -58,7 +66,7 @@ public class EnemyHealth : MonoBehaviour
         // Atualiza a Barra de Vida
         if (healthBar != null)
         {
-            healthBar.UpdateHealthBar(currentHealth, stats.maxHealth);
+            healthBar.UpdateHealthBar(currentHealth, effectiveMaxHealth);
         }
     }
 
@@ -70,7 +78,7 @@ public class EnemyHealth : MonoBehaviour
 
         if (healthBar != null)
         {
-            healthBar.UpdateHealthBar(currentHealth, stats.maxHealth);
+            healthBar.UpdateHealthBar(currentHealth, effectiveMaxHealth);
         }
 
         if (currentHealth <= 0)

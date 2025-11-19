@@ -10,6 +10,8 @@ public class EnemyController : MonoBehaviour
     
     // Variáveis internas para a lógica de aceleração
     private float currentSpeed;
+    private float effectiveBaseSpeed;
+    private float effectiveMaxSpeed;
     [Header("Acceleration")]
     [Tooltip("Time in seconds it takes to ramp from baseMoveSpeed to maxSpeed")]
     public float accelTime = 3f;
@@ -41,8 +43,17 @@ public class EnemyController : MonoBehaviour
     {
         if (stats != null)
         {
-            // Reinicia a velocidade baseada no Stats original
-            currentSpeed = stats.baseMoveSpeed;
+            // Compute effective speeds using global scaling (keeps ScriptableObject unchanged)
+            float speedMultiplier = 1f;
+            if (StatsManager.Instance != null)
+            {
+                speedMultiplier = StatsManager.Instance.GetEnemySpeedMultiplier();
+            }
+            effectiveBaseSpeed = stats.baseMoveSpeed * speedMultiplier;
+            effectiveMaxSpeed = stats.maxSpeed * speedMultiplier;
+
+            // Reinicia a velocidade baseada no Stats original escalado
+            currentSpeed = effectiveBaseSpeed;
         }
 
         if (navMeshAgent != null)
@@ -100,25 +111,25 @@ public class EnemyController : MonoBehaviour
             if (useAgentAcceleration)
             {
                 // Let the agent accelerate towards the target speed using its built-in acceleration
-                navMeshAgent.speed = stats.maxSpeed;
+                navMeshAgent.speed = effectiveMaxSpeed;
                 // compute a sensible acceleration if accelTime > 0
                 if (accelTime > 0f)
                 {
-                    float neededAccel = Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed) / Mathf.Max(0.01f, accelTime);
+                    float neededAccel = Mathf.Abs(effectiveMaxSpeed - effectiveBaseSpeed) / Mathf.Max(0.01f, accelTime);
                     navMeshAgent.acceleration = neededAccel;
                 }
             }
             else
             {
-                // Smoothly move currentSpeed toward stats.maxSpeed over accelTime seconds
+                // Smoothly move currentSpeed toward effectiveMaxSpeed over accelTime seconds
                 if (accelTime > 0f)
                 {
-                    float deltaPerSecond = Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed) / accelTime;
-                    currentSpeed = Mathf.MoveTowards(currentSpeed, stats.maxSpeed, deltaPerSecond * Time.deltaTime);
+                    float deltaPerSecond = Mathf.Abs(effectiveMaxSpeed - effectiveBaseSpeed) / accelTime;
+                    currentSpeed = Mathf.MoveTowards(currentSpeed, effectiveMaxSpeed, deltaPerSecond * Time.deltaTime);
                 }
                 else
                 {
-                    currentSpeed = stats.maxSpeed;
+                    currentSpeed = effectiveMaxSpeed;
                 }
 
                 navMeshAgent.speed = currentSpeed; // Aplica a velocidade atualizada
@@ -161,11 +172,11 @@ public class EnemyController : MonoBehaviour
         // If not using agent acceleration and not already at max, continue to ensure we approach max speed
         if (!useAgentAcceleration && stats != null)
         {
-            if (currentSpeed < stats.maxSpeed)
+            if (currentSpeed < effectiveMaxSpeed)
             {
                 // MoveTowards above already updates currentSpeed while agent.enabled; this is a safety for the fallback path
-                float deltaPerSecond = (accelTime > 0f) ? Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed) / accelTime : Mathf.Abs(stats.maxSpeed - stats.baseMoveSpeed);
-                currentSpeed = Mathf.MoveTowards(currentSpeed, stats.maxSpeed, deltaPerSecond * Time.deltaTime);
+                float deltaPerSecond = (accelTime > 0f) ? Mathf.Abs(effectiveMaxSpeed - effectiveBaseSpeed) / accelTime : Mathf.Abs(effectiveMaxSpeed - effectiveBaseSpeed);
+                currentSpeed = Mathf.MoveTowards(currentSpeed, effectiveMaxSpeed, deltaPerSecond * Time.deltaTime);
             }
         }
     }

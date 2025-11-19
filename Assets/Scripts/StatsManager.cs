@@ -14,6 +14,30 @@ public class StatsManager : MonoBehaviour
     public float maxHealth = 50f;
     public float currentHealth;
     public float moveSpeed = 20f;
+    [Header("Enemy Scaling")]
+    [Tooltip("Percent increase of enemy max health per minute. Example: 5 means +5% per minute (not too fast). Set 0 to disable.")]
+    public float enemyHealthGrowthPercentPerMinute = 5f;
+
+    /// <summary>
+    /// Returns a multiplier to apply to enemy base max health based on elapsed level time.
+    /// Multiplier = 1 + (percentPerMinute/100) * minutesElapsed
+    /// </summary>
+    public float GetEnemyHealthMultiplier()
+    {
+        if (enemyHealthGrowthPercentPerMinute == 0f) return 1f;
+        float minutes = Time.timeSinceLevelLoad / 60f;
+        return 1f + (enemyHealthGrowthPercentPerMinute * 0.01f) * minutes;
+    }
+
+    [Tooltip("Percent increase of enemy move speed per minute. Example: 5 means +5% per minute.")]
+    public float enemySpeedGrowthPercentPerMinute = 2f;
+
+    public float GetEnemySpeedMultiplier()
+    {
+        if (enemySpeedGrowthPercentPerMinute == 0f) return 1f;
+        float minutes = Time.timeSinceLevelLoad / 60f;
+        return 1f + (enemySpeedGrowthPercentPerMinute * 0.01f) * minutes;
+    }
 
     void Awake()
     {
