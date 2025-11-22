@@ -9,11 +9,16 @@ public class EnemyHealth : MonoBehaviour
     [Header("Configurações de Morte")]
     public float deathAnimationDuration = 2.3f;
 
+    [Header("Sons")]
+    public AudioClip hitSound;
+    public AudioClip deathSound;
+
     // --- Variáveis de Controle ---
     private float currentHealth;
+    private float effectiveMaxHealth;
     private FloatingHealth healthBar;
     private EnemyAnimation enemyAnimation;
-    
+
     // MUDANÇA: Tornamos 'isDead' público para o script de mira checar
     public bool isDead { get; private set; } = false;
 
@@ -45,20 +50,27 @@ public class EnemyHealth : MonoBehaviour
             Debug.LogError("Faltou o EnemyStatsSO no inimigo: " + gameObject.name);
             return;
         }
+        // Compute effective max health using global scaling (keeps ScriptableObject unchanged)
+        float multiplier = 1f;
+        if (StatsManager.Instance != null)
+        {
+            multiplier = StatsManager.Instance.GetEnemyHealthMultiplier();
+        }
+        effectiveMaxHealth = stats.maxHealth * multiplier;
 
         // --- SEÇÃO DE RESET (A MAIS IMPORTANTE) ---
-        currentHealth = stats.maxHealth;
+        currentHealth = effectiveMaxHealth;
         isDead = false;
 
         // Resetar Componentes Físicos/Lógicos
-        if(enemyController != null) enemyController.enabled = true;
-        if(col != null) col.enabled = true;
-        if(rb != null) rb.isKinematic = false; // "Ressuscita" a física
+        if (enemyController != null) enemyController.enabled = true;
+        if (col != null) col.enabled = true;
+        if (rb != null) rb.isKinematic = false; // "Ressuscita" a física
 
         // Atualiza a Barra de Vida
         if (healthBar != null)
         {
-            healthBar.UpdateHealthBar(currentHealth, stats.maxHealth);
+            healthBar.UpdateHealthBar(currentHealth, effectiveMaxHealth);
         }
     }
 
@@ -66,11 +78,18 @@ public class EnemyHealth : MonoBehaviour
     {
         if (isDead) return; // Se já está morrendo, ignora
 
+        if (hitSound != null)
+        {
+            // Cria um som temporário na posição do zumbi
+            // O 1.0f é o volume (100%)
+            AudioSource.PlayClipAtPoint(hitSound, transform.position, 1.0f);
+        }
+
         currentHealth -= amount;
 
         if (healthBar != null)
         {
-            healthBar.UpdateHealthBar(currentHealth, stats.maxHealth);
+            healthBar.UpdateHealthBar(currentHealth, effectiveMaxHealth);
         }
 
         if (currentHealth <= 0)
@@ -85,14 +104,14 @@ public class EnemyHealth : MonoBehaviour
     private IEnumerator DieSequence()
     {
         // 1. DESLIGA A IA IMEDIATAMENTE
-        if(enemyController != null) enemyController.enabled = false;
+        if (enemyController != null) enemyController.enabled = false;
 
         // 2. DESLIGA O COLISOR
         if (col != null) col.enabled = false;
 
         // 3. PARA O MOVIMENTO (FÍSICA)
         // (A ordem aqui é crucial)
-        if (rb != null) 
+        if (rb != null)
         {
             rb.linearVelocity = Vector3.zero; // Zera a velocidade
             rb.isKinematic = true; // DEPOIS desliga a física
@@ -106,7 +125,11 @@ public class EnemyHealth : MonoBehaviour
             agent.ResetPath();
             agent.enabled = false;
         }
-
+        if (deathSound != null)
+        {
+            // Toca no local da morte com volume 1.0
+            AudioSource.PlayClipAtPoint(deathSound, transform.position, 1.0f);
+        }
         // 4. TOCA A ANIMAÇÃO
         if (enemyAnimation != null)
         {

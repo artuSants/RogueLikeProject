@@ -2,6 +2,7 @@ using UnityEngine;
 
 // Garante que o Rigidbody exista, se não, o Unity adiciona um
 [RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(AudioSource))]
 public class MovementController : MonoBehaviour
 {
     private float rotationSpeed = 50f;
@@ -12,10 +13,22 @@ public class MovementController : MonoBehaviour
     private Vector3 movimentoInput; // Guarda o input do Update
     private PlayerHealth playerHealth;
 
+    [Header("Áudio de Passos")]
+    public AudioSource footstepSource; // Arraste o AudioSource aqui (ou deixa null que ele pega auto)
+    public AudioClip[] footstepSounds; // Arraste os sons de grama aqui
+    private float baseMoveSpeed;
+    [Tooltip("Tempo entre cada passo (em segundos). Diminua se ele correr muito rápido.")]
+    public float stepInterval = 0.4f;
+    [Range(0.8f, 1.2f)] public float pitchVariation = 0.1f; // Variação para não ficar robótico
+    private float stepTimer;
     // Awake roda antes do Start
-    void Awake()
+    void Start()
     {
         rb = GetComponent<Rigidbody>();
+
+        // Pega o AudioSource automaticamente se não foi arrastado
+        if (footstepSource == null) footstepSource = GetComponent<AudioSource>();
+
         if (shootController == null)
         {
             shootController = GetComponent<ShootController>();
@@ -24,6 +37,10 @@ public class MovementController : MonoBehaviour
         if (rb == null)
         {
             Debug.LogError("MovementController precisa de um Rigidbody no objeto " + gameObject.name);
+        }
+        if (StatsManager.Instance != null)
+        {
+            baseMoveSpeed = StatsManager.Instance.moveSpeed;
         }
     }
 
@@ -37,10 +54,12 @@ public class MovementController : MonoBehaviour
         // 2. Calcula e normaliza o vetor de direção
         // (Não multiplicamos pela velocidade aqui, só guardamos a direção)
         movimentoInput = new Vector3(hMove, 0, vMove).normalized;
+
+        HandleFootsteps();
     }
 
     // FixedUpdate é o único lugar onde se deve aplicar física (movimento de Rigidbody)
-   void FixedUpdate()
+    void FixedUpdate()
     {
         // Se o jogador está morto, impede qualquer movimento
         if (playerHealth != null && playerHealth.isDead)
@@ -65,9 +84,51 @@ public class MovementController : MonoBehaviour
         {
             if (movimentoInput.magnitude > 0.1f)
             {
-                Quaternion lookRotation = Quaternion.LookRotation(movimentoInput); 
+                Quaternion lookRotation = Quaternion.LookRotation(movimentoInput);
                 transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.fixedDeltaTime * rotationSpeed);
             }
         }
+    }
+    void HandleFootsteps()
+    {
+        // Se o jogador não está se movendo ou está morto, não toca som
+        if (movimentoInput.magnitude < 0.1f || (playerHealth != null && playerHealth.isDead))
+        {
+            // Reseta o timer para que, ao voltar a andar, o som toque quase imediatamente
+            stepTimer = stepInterval * 0.8f;
+            return;
+        }
+        // --- LÓGICA DINÂMICA DE INTERVALO ---
+        float currentSpeed = StatsManager.Instance.moveSpeed;
+
+        // Se a velocidade dobrou (40), o intervalo cai pela metade (0.2)
+        // O Mathf.Max evita divisão por zero ou intervalo negativo
+        float dynamicInterval = stepInterval * (baseMoveSpeed / Mathf.Max(currentSpeed, 1f));
+        // ------------------------------------
+        // Conta o tempo
+        stepTimer -= Time.deltaTime;
+
+        // Hora de tocar o passo!
+        if (stepTimer <= 0f)
+        {
+            PlayRandomFootstep();
+            stepTimer = dynamicInterval; // Usa o intervalo calculado
+        }
+    }
+
+    void PlayRandomFootstep()
+    {
+        if (footstepSounds.Length == 0 || footstepSource == null) return;
+
+        // Escolhe um som aleatório
+        int index = Random.Range(0, footstepSounds.Length);
+
+        // Muda levemente o tom (Pitch) para dar naturalidade
+        footstepSource.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+
+        // Muda levemente o volume
+        float vol = Random.Range(0.8f, 1.0f);
+
+        footstepSource.PlayOneShot(footstepSounds[index], vol);
     }
 }
