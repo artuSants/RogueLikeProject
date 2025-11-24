@@ -170,7 +170,7 @@ MonoBehaviour:
   angleSpacing: 6
   maxHealth: 50
   currentHealth: 0
-  moveSpeed: 15
+  moveSpeed: 25
   enemyHealthGrowthPercentPerMinute: 5
   enemySpeedGrowthPercentPerMinute: 2
 --- !u!1001 &53487240
@@ -3197,6 +3197,10 @@ PrefabInstance:
       propertyPath: m_Material
       value: 
       objectReference: {fileID: 13400000, guid: 5d5ea4d2514147b4eaed3a41398355db, type: 2}
+    - target: {fileID: 1409040662987901625, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Volume
+      value: 0.3
+      objectReference: {fileID: 0}
     - target: {fileID: 1485222164887541037, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -3258,11 +3262,27 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Pitch
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: Priority
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Volume
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: reverbZoneMixCustomCurve.m_Curve.Array.data[0].value
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5369743861296705222, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
@@ -3286,8 +3306,12 @@ PrefabInstance:
       value: 2.242
       objectReference: {fileID: 0}
     - target: {fileID: 7850802132738437228, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: stepDistance
+      value: 12.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7850802132738437228, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: stepInterval
-      value: 0.6
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 8831263524843413413, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: bulletPrefab
@@ -5971,8 +5995,9 @@ MonoBehaviour:
   player: {fileID: 0}
   normalPrefabs:
   - {fileID: 7463463963615974158, guid: e8b707ca338629b4b8fd9d43c8acc4e5, type: 3}
-  - {fileID: 7463463963615974158, guid: e4c80a13ea51bd9408e3dcc4b106f4b7, type: 3}
+  - {fileID: 7463463963615974158, guid: a282cf54b5353a04cb380b143fd93306, type: 3}
   - {fileID: 7463463963615974158, guid: ebe24abb3ecbb5e4498b755da3cc939c, type: 3}
+  - {fileID: 7463463963615974158, guid: e4c80a13ea51bd9408e3dcc4b106f4b7, type: 3}
   specialPrefabs:
   - {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
   chunkSize: 50

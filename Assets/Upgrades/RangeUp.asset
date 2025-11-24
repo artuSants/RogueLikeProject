@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableUpgrade
   type: 4
   upgradeName: Range Up
-  description: Increase Range
+  description: Aumenta o Alcance
   icon: {fileID: 21300000, guid: 226958e9ae6752842994245e712a17d6, type: 3}

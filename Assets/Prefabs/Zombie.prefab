@@ -83,7 +83,7 @@ MonoBehaviour:
   stats: {fileID: 11400000, guid: 47fd5614661ee7a4dbeffedd815b48d8, type: 2}
   deathAnimationDuration: 2.3
   hitSound: {fileID: 8300000, guid: 1717888fdcaf7684aa4e24519a507074, type: 3}
-  deathSound: {fileID: 0}
+  deathSound: {fileID: 8300000, guid: 367a7c5e934fa93488365545a9acaf27, type: 3}
 --- !u!114 &579810661424186528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -129,11 +129,10 @@ MonoBehaviour:
   zombieSounds:
   - {fileID: 8300000, guid: ba073d610a7539f4dbcfe4750f9d3982, type: 3}
   - {fileID: 8300000, guid: ceb6ce6f4ae25854b95aaf4f0cb4ec5f, type: 3}
-  - {fileID: 8300000, guid: 367a7c5e934fa93488365545a9acaf27, type: 3}
   minInterval: 2
   maxInterval: 5
-  playChance: 1
-  maxDistanceToHear: 300
+  playChance: 0.7
+  maxDistanceToHear: 100
 --- !u!195 &3185735086651833609
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -192,7 +191,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.4
+  m_Volume: 0.3
   m_Pitch: 1
   Loop: 0
   Mute: 0

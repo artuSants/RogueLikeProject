@@ -52,11 +52,11 @@ public class PauseSystem : MonoBehaviour
     void UpdateStatusUI()
     {
         healthText.text = $"HP: {StatsManager.Instance.currentHealth} / {StatsManager.Instance.maxHealth}";
-        damageText.text = $"Damage: {StatsManager.Instance.bDamage}";
-        rangeText.text = $"Range: {StatsManager.Instance.atkRange}";
-        atkSpeedText.text = $"Atk Speed: {StatsManager.Instance.fireRate}";
-        moveSpeedText.text = $"Move Speed: {StatsManager.Instance.moveSpeed}";
-        bulletAmountText.text = $"Bullet Amount: {StatsManager.Instance.bulletAmount}";
+        damageText.text = $"Dano: {StatsManager.Instance.bDamage}";
+        rangeText.text = $"Alcance: {StatsManager.Instance.atkRange}";
+        atkSpeedText.text = $"Vel. de Disparo: {StatsManager.Instance.fireRate}";
+        moveSpeedText.text = $"Vel. Movimento: {StatsManager.Instance.moveSpeed}";
+        bulletAmountText.text = $"Projéteis: {StatsManager.Instance.bulletAmount}";
         expText.text = $"EXP: x{LevelSystem.Instance.expGainMultiplier}";
     }
 }
