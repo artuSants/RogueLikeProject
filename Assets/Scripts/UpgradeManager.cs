@@ -31,7 +31,7 @@ public class UpgradeManager : MonoBehaviour
     public float increaseFireRate = 1f;
     public float increaseBulletDamage = 10f;
     public float increaseAtkRange = 2f;
-    public float increaseEXP = 0.5f;
+    public float increaseEXP = 1f;
 
     [Header("Pool de Melhorias")]
     [Tooltip("Arraste TODOS os seus 6 'ScriptableUpgrade' assets para cá.")]
