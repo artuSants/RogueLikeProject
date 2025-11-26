@@ -1816,9 +1816,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.16862746, g: 0.10980392, b: 0.047058824, a: 0.8352941}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.3490566, g: 0.22875635, b: 0.100436084, a: 1}
+    m_PressedColor: {r: 0.16862746, g: 0.10980392, b: 0.047058824, a: 1}
+    m_SelectedColor: {r: 0.34901962, g: 0.22745098, b: 0.101960786, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -2550,9 +2550,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.16862746, g: 0.10980392, b: 0.047058824, a: 0.8352941}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.3490566, g: 0.22875635, b: 0.100436084, a: 1}
+    m_PressedColor: {r: 0.16862746, g: 0.10980392, b: 0.047058824, a: 1}
+    m_SelectedColor: {r: 0.34901962, g: 0.22745098, b: 0.101960786, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -3211,7 +3211,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_Volume
-      value: 0.709
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 5255951823001680818, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_PlayOnAwake
@@ -5700,9 +5700,9 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 0.16862746, g: 0.10980392, b: 0.047058824, a: 0.8352941}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_HighlightedColor: {r: 0.3490566, g: 0.22875635, b: 0.100436084, a: 1}
+    m_PressedColor: {r: 0.16862746, g: 0.10980392, b: 0.047058824, a: 1}
+    m_SelectedColor: {r: 0.34901962, g: 0.22745098, b: 0.101960786, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -5993,10 +5993,10 @@ MonoBehaviour:
   specialPrefabs:
   - {fileID: 7463463963615974158, guid: c3f055c2c69dc6041b8121e365cfa848, type: 3}
   chunkSize: 50
-  loadRadius: 1
+  loadRadius: 2
   loadWait: 1
   minChunkDistanceForSpecial: 6
-  specialSpawnChance: 100
+  specialSpawnChance: 70
 --- !u!114 &2035758788
 MonoBehaviour:
   m_ObjectHideFlags: 0
