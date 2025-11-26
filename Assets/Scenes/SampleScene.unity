@@ -3049,7 +3049,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8362f35d0d430e04aa019dc19a70c51b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
-  playerHealth: {fileID: 0}
+  playerHealth: {fileID: 1076194899}
   upgradePanel: {fileID: 98436385}
   optionCard1: {fileID: 1996897426}
   optionCard2: {fileID: 822648343}
@@ -3344,6 +3344,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2916168637194222125, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
   m_PrefabInstance: {fileID: 1076194891}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1076194899 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3372785504805568081, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+  m_PrefabInstance: {fileID: 1076194891}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1076194893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27697edabb896824b91bbd1d4022aa67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &1129942796
 GameObject:
   m_ObjectHideFlags: 0

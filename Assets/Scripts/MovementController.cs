@@ -91,7 +91,9 @@ public class MovementController : MonoBehaviour
         // Se estiver quase parado, zera o acumulador para recomeçar o ciclo do passo
         if (currentRealSpeed < 0.1f)
         {
-            distanceTraveled = 0f; 
+            
+            distanceTraveled = stepDistance; 
+            
             return;
         }
 

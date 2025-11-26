@@ -49,6 +49,22 @@ public class UpgradeManager : MonoBehaviour
     {
         // Garante que o painel está desligado no início
         upgradePanel.SetActive(false);
+
+        // --- CORREÇÃO: Encontrar o PlayerHealth automaticamente ---
+        if (playerHealth == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null)
+            {
+                playerHealth = p.GetComponent<PlayerHealth>();
+            }
+            
+            if (playerHealth == null)
+            {
+                Debug.LogError("UpgradeManager: Não achei o PlayerHealth! O upgrade de vida vai travar o jogo.");
+            }
+        }
+        // ----------------------------------------------------------
     }
 
     /// <summary>
