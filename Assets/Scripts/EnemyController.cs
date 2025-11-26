@@ -122,7 +122,7 @@ public class EnemyController : MonoBehaviour
             var playerHealth = other.gameObject.GetComponent<PlayerHealth>();
             if (playerHealth != null && stats != null)
             {
-                playerHealth.TakeDamage(stats.damage);
+                playerHealth.TakeDamage(effectiveDamage);
             }
         }
     }
