@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScriptableUpgrade
   type: 1
   upgradeName: Fire Rate Up
-  description: Increase Fire Rate
+  description: Aumenta a Velocidade de Disparo
   icon: {fileID: 21300000, guid: 3f8becaad7d7a7f4b9161217541f34f1, type: 3}
