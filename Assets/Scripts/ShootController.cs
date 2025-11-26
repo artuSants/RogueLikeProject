@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class ShootController : MonoBehaviour
 {
@@ -10,6 +11,10 @@ public class ShootController : MonoBehaviour
     [Header("Sons")]
     public AudioSource audioSource; // Arraste o AudioSource aqui
     public AudioClip shootSound;
+
+    [Header("Efeitos Visuais")]
+    public GameObject muzzleFlashObject; // Arraste o objeto da luz/explosão aqui
+    public float flashDuration = 0.05f;  // Tempo que a luz fica acesa (bem rápido)
 
     [Header("Configurações de Tiro")]
     [Tooltip("Quantos tiros por segundo.")]
@@ -245,6 +250,24 @@ public class ShootController : MonoBehaviour
                 var proj2 = bullet.GetComponent<Projetil>();
                 if (proj2 != null) proj2.SetDirection(bullet.transform.forward);
             }
+        }
+        StartCoroutine(MuzzleFlashRoutine());
+    }
+    IEnumerator MuzzleFlashRoutine()
+    {
+        if (muzzleFlashObject != null)
+        {
+            // 1. Liga o flash
+            muzzleFlashObject.SetActive(true);
+
+            // (Opcional) Gira aleatoriamente para não parecer estático
+            muzzleFlashObject.transform.localRotation = Quaternion.Euler(0, 0, Random.Range(0, 360));
+
+            // 2. Espera uma fração de segundo
+            yield return new WaitForSeconds(flashDuration);
+
+            // 3. Desliga o flash
+            muzzleFlashObject.SetActive(false);
         }
     }
     void OnDrawGizmosSelected()

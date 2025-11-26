@@ -10,6 +10,5 @@ public class EnemyStatsSO : ScriptableObject
 
     [Header("Movimento e Combate")]
     public float baseMoveSpeed = 5f;
-    public float maxSpeed = 15f;
     public float damage = 10f;
 }
