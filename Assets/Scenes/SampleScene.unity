@@ -171,8 +171,9 @@ MonoBehaviour:
   maxHealth: 50
   currentHealth: 0
   moveSpeed: 15
-  enemyHealthGrowthPercentPerMinute: 5
+  enemyHealthGrowthPercentPerMinute: 10
   enemySpeedGrowthPercentPerMinute: 10
+  enemyDamageGrowthPercentPerMinute: 10
 --- !u!1 &98436385
 GameObject:
   m_ObjectHideFlags: 0

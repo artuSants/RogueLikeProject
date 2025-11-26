@@ -8,6 +8,7 @@ public class EnemyController : MonoBehaviour
 
     private Transform target;
     private NavMeshAgent navMeshAgent;
+    private float effectiveDamage;
 
     [Header("Rotação")]
     public float rotationSpeed = 10f; 
@@ -28,6 +29,30 @@ public class EnemyController : MonoBehaviour
 
     void OnEnable()
     {
+        if (stats != null)
+        {
+            // 1. Cálculo de Velocidade (Já existia, só adaptei para o novo formato simplificado)
+            float speedMultiplier = 1f;
+            float damageMultiplier = 1f; // NOVO
+
+            if (StatsManager.Instance != null)
+            {
+                speedMultiplier = StatsManager.Instance.GetEnemySpeedMultiplier();
+                damageMultiplier = StatsManager.Instance.GetEnemyDamageMultiplier(); // NOVO
+            }
+
+            // Aplica velocidade
+            if (navMeshAgent != null)
+            {
+                navMeshAgent.speed = stats.baseMoveSpeed * speedMultiplier;
+            }
+
+            // NOVO: Calcula e guarda o dano final deste zumbi
+            effectiveDamage = stats.damage * damageMultiplier;
+            
+            // Debug para você conferir se está subindo
+            // Debug.Log($"[Zumbi] Dano Base: {stats.damage} | Multi: {damageMultiplier} | Final: {effectiveDamage}");
+        }
         // Tenta posicionar no NavMesh assim que nasce
         if (navMeshAgent != null)
         {
