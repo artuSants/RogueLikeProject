@@ -3145,6 +3145,18 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1485222164887541037, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485222164887541037, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1485222164887541037, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0
+      objectReference: {fileID: 0}
     - target: {fileID: 2045759273518317854, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3200,6 +3212,22 @@ PrefabInstance:
     - target: {fileID: 3340081021084720445, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4134240885126062912, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4134240885126062912, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4134240885126062912, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4134240885126062912, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4134240885126062912, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -3297,6 +3325,14 @@ PrefabInstance:
       propertyPath: pitchVariation
       value: 0.8
       objectReference: {fileID: 0}
+    - target: {fileID: 8435155021177579089, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8435155021177579089, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_Direction
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8831263524843413413, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: bulletPrefab
       value: 
@@ -3305,6 +3341,14 @@ PrefabInstance:
       propertyPath: muzzleFlashObject
       value: 
       objectReference: {fileID: 1076194895}
+    - target: {fileID: 8868800242716186662, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 8868800242716186662, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.20999908
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5369743861296705222, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
     - {fileID: 8990757372521793267, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
