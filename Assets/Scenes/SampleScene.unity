@@ -3060,7 +3060,7 @@ MonoBehaviour:
   increaseFireRate: 0.5
   increaseBulletDamage: 10
   increaseAtkRange: 2
-  increaseEXP: 0.5
+  increaseEXP: 1
   allUpgrades:
   - {fileID: 11400000, guid: 61edb8d81261b8a4f83bb5345650be6b, type: 2}
   - {fileID: 11400000, guid: bec1c5f94e48252429a0e0868111c88c, type: 2}
