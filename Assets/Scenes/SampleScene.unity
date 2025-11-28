@@ -2801,7 +2801,7 @@ MonoBehaviour:
   mainCamera: {fileID: 330585545}
   startAmount: 1
   startInterval: 5
-  maxAmount: 30
+  maxAmount: 10
   minInterval: 1
   maxGameTime: 600
 --- !u!114 &916155133
