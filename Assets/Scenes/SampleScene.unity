@@ -164,9 +164,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsManager
   bDamage: 20
-  fireRate: 1
+  fireRate: 7
   atkRange: 15
-  bulletAmount: 1
+  bulletAmount: 5
   angleSpacing: 6
   maxHealth: 50
   currentHealth: 0
@@ -434,7 +434,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BulletPool
   bulletPrefab: {fileID: 9213048038992853456, guid: f3a06f815e2c9ea45a2002a42eccd638, type: 3}
   initialPoolSize: 50
-  maxPoolSize: 500
+  maxPoolSize: 2000
 --- !u!1 &185234695
 GameObject:
   m_ObjectHideFlags: 0
@@ -2782,9 +2782,9 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 764534911598426216, guid: 7346d8e66d804104aa55d4bb413a639e, type: 3}
   mainCamera: {fileID: 330585545}
-  startAmount: 1
+  startAmount: 10
   startInterval: 5
-  maxAmount: 10
+  maxAmount: 30
   minInterval: 1
   maxGameTime: 600
 --- !u!114 &916155133

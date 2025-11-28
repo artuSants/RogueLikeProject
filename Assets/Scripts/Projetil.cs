@@ -8,6 +8,8 @@ public class Projetil : MonoBehaviour
     public float lifeTime = 3f;
     private Coroutine lifeTimeCoroutine;
     private Vector3 moveDirection = Vector3.forward;
+    // TRAVA DE SEGURANÇA: Impede que a bala tente voltar 2x pro pool no mesmo frame
+    private bool isReturningToPool = false;
     
     // Allow ShootController to set a fixed world-space direction so the projectile
     // keeps going straight regardless of later rotations of the player.
@@ -20,6 +22,7 @@ public class Projetil : MonoBehaviour
     }
     void OnEnable()
     {
+        isReturningToPool = false;
         // Inicia o timer de vida toda vez que o projétil é ativado
         lifeTimeCoroutine = StartCoroutine(ReturnToPoolAfterTime());
     }
@@ -30,7 +33,7 @@ public class Projetil : MonoBehaviour
         yield return new WaitForSeconds(lifeTime);
         
         // Devolve ao pool
-        BulletPool.Instance.ReturnBullet(gameObject);
+        ReturnToPool();
     }
 
     void Update()
@@ -48,6 +51,8 @@ public class Projetil : MonoBehaviour
     }
     void HandleHit(GameObject hitObject)
     {
+        if (isReturningToPool) return;
+
         if (hitObject.CompareTag("Player") || hitObject.CompareTag("Bullet")) // (Crie a tag "Projectile" e coloque no prefab)
         {
             return; // Não faz nada
@@ -60,14 +65,20 @@ public class Projetil : MonoBehaviour
             {
                 enemyHealth.TakeDamage(StatsManager.Instance.bDamage);
             }
-
         }
+        ReturnToPool();
+    }
+
+    void ReturnToPool()
+    {
+        if (isReturningToPool) return; // Segurança extra
+        isReturningToPool = true; // Ativa a trava
+
         if (lifeTimeCoroutine != null)
         {
             StopCoroutine(lifeTimeCoroutine);
         }
 
-        // EM VEZ DE DESTRUIR, DEVOLVE AO POOL
         BulletPool.Instance.ReturnBullet(gameObject);
     }
 }
