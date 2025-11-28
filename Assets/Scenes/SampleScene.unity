@@ -2799,10 +2799,10 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 764534911598426216, guid: 7346d8e66d804104aa55d4bb413a639e, type: 3}
   mainCamera: {fileID: 330585545}
-  startAmount: 1
+  startAmount: 2
   startInterval: 5
-  maxAmount: 10
-  minInterval: 1
+  maxAmount: 5
+  minInterval: 3
   maxGameTime: 600
 --- !u!114 &916155133
 MonoBehaviour:
