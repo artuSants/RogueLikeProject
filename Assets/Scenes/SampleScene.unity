@@ -650,6 +650,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 189123682}
   m_CullTransparentMesh: 1
+--- !u!1 &232215940 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8818486634158895399, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+  m_PrefabInstance: {fileID: 1076194891}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &232215943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 232215940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4dd000f3893595b43a38f085f9834e3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationEventRelay
 --- !u!1 &252443561
 GameObject:
   m_ObjectHideFlags: 0
@@ -3325,6 +3342,10 @@ PrefabInstance:
       propertyPath: pitchVariation
       value: 0.8
       objectReference: {fileID: 0}
+    - target: {fileID: 7850802132738437228, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      propertyPath: useAnimationEvents
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8435155021177579089, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       propertyPath: m_Value
       value: 1
@@ -3358,6 +3379,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3340081021084720445, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
       insertIndex: 5
       addedObject: {fileID: 1076194894}
+    - targetCorrespondingSourceObject: {fileID: 8818486634158895399, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
+      insertIndex: 1
+      addedObject: {fileID: 232215943}
   m_SourcePrefab: {fileID: 100100000, guid: 24fd2daea4cbbc241b4f655b326d02dc, type: 3}
 --- !u!4 &1076194892 stripped
 Transform:

@@ -16,33 +16,34 @@ public class MovementController : MonoBehaviour
     public AudioSource footstepSource; 
     public AudioClip[] footstepSounds; 
 
-    // --- MUDANÇA: De Tempo para Distância ---
-    [Tooltip("Distância em metros que o personagem percorre para dar um passo. Aumente se o som estiver muito rápido.")]
-    public float stepDistance = 2.0f; // Valor inicial recomendado (ajuste na Unity)
+    [Header("Configuração de Passos")]
+    [Tooltip("Se ativado, ignora o cálculo de distância e espera o evento 'OnFootstep' da animação.")]
+    public bool useAnimationEvents = false;
+
+    [Tooltip("Distância em metros para dar um passo (apenas se useAnimationEvents = false).")]
+    public float stepDistance = 2.0f; 
     
     [Header("Variação de Tom")]
-    [Range(0.8f, 1.5f)] public float minPitch = 0.9f; // Mínimo (0.9 é um pouco mais grave)
+    [Range(0.8f, 1.5f)] public float minPitch = 0.9f; 
     [Range(0.8f, 1.5f)] public float maxPitch = 1.1f;
     
-    private float distanceTraveled; // Acumulador de distância
+    private float distanceTraveled; 
 
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        // No Unity 6 / 2023+, rb.velocity pode ser rb.linearVelocity. 
+        // Se der erro, troque de volta para rb.velocity
 
         if (footstepSource == null) footstepSource = GetComponent<AudioSource>();
 
         if (shootController == null)
-        {
             shootController = GetComponent<ShootController>();
-        }
+        
         playerHealth = GetComponent<PlayerHealth>();
         
         if (rb == null)
-        {
             Debug.LogError("MovementController precisa de um Rigidbody no objeto " + gameObject.name);
-        }
-        // Removemos a captura de baseMoveSpeed, pois não precisamos mais dela!
     }
 
     void Update()
@@ -52,14 +53,18 @@ public class MovementController : MonoBehaviour
 
         movimentoInput = new Vector3(hMove, 0, vMove).normalized;
 
-        HandleFootsteps();
+        // Só roda a lógica matemática se NÃO estivermos usando eventos da animação
+        if (!useAnimationEvents)
+        {
+            HandleFootstepsMath();
+        }
     }
 
     void FixedUpdate()
     {
         if (playerHealth != null && playerHealth.isDead)
         {
-            if (rb != null) rb.linearVelocity = Vector3.zero;
+            if (rb != null) rb.linearVelocity = Vector3.zero; // Unity 6 (ou rb.velocity)
             return;
         }
         
@@ -76,37 +81,38 @@ public class MovementController : MonoBehaviour
         }
     }
 
-    void HandleFootsteps()
+    // --- MÉTODO 1: Via Matemática (Seu antigo) ---
+    void HandleFootstepsMath()
     {
-        // Se morto, não faz nada
         if (playerHealth != null && playerHealth.isDead) return;
 
-        // --- LÓGICA DE DISTÂNCIA (STRIDE) ---
-        
-        // Usamos a velocidade REAL do Rigidbody. 
-        // Isso é melhor que usar 'moveSpeed' porque se você correr contra uma parede,
-        // a velocidade do RB será 0 e o som não vai tocar (o que é correto).
         float currentRealSpeed = rb.linearVelocity.magnitude;
 
-        // Se estiver quase parado, zera o acumulador para recomeçar o ciclo do passo
         if (currentRealSpeed < 0.1f)
         {
-            
             distanceTraveled = stepDistance; 
-            
             return;
         }
 
-        // Acumula a distância percorrida neste frame (Velocidade * Tempo = Distância)
         distanceTraveled += currentRealSpeed * Time.deltaTime;
 
-        // Se a distância acumulada passou do tamanho do passo...
         if (distanceTraveled >= stepDistance)
         {
             PlayRandomFootstep();
-            
-            // Reduz o acumulador (não zeramos para manter a precisão matemática sobrando)
             distanceTraveled -= stepDistance; 
+        }
+    }
+
+    // --- MÉTODO 2: Via Animation Event (Novo e Recomendado) ---
+    // Adicione um evento na aba Animation chamado "OnFootstep"
+    public void OnFootstep()
+    {
+        if (playerHealth != null && playerHealth.isDead) return;
+        
+        // Verifica se está realmente movendo para não tocar som deslizando parado
+        if (rb.linearVelocity.magnitude > 0.1f)
+        {
+            PlayRandomFootstep();
         }
     }
 
@@ -114,15 +120,9 @@ public class MovementController : MonoBehaviour
     {
         if (footstepSounds.Length == 0 || footstepSource == null) return;
 
-        // Escolhe um som aleatório
         int index = Random.Range(0, footstepSounds.Length);
 
-        // --- MUDANÇA AQUI ---
-        // Agora o pitch sorteia um valor exato entre o Mínimo e o Máximo que você definiu
         footstepSource.pitch = Random.Range(minPitch, maxPitch);
-        // --------------------
-
-        // Muda levemente o volume
         float vol = Random.Range(0.8f, 1.0f);
 
         footstepSource.PlayOneShot(footstepSounds[index], vol);
