@@ -16,6 +16,30 @@ public class EnemyPool : MonoBehaviour
     // Onde os inimigos serão guardados na Hierarquia
     private Transform enemyContainer;
 
+    // Inimigos atualmente fora do pool (em campo). A mira (ShootController)
+    // consulta esta lista em vez de usar FindGameObjectsWithTag a cada busca,
+    // que era o principal gargalo com muitos inimigos na tela.
+    // O EnemyHealth de cada inimigo fica cacheado junto para evitar GetComponent.
+    public readonly List<EnemyHealth> ActiveEnemies = new List<EnemyHealth>();
+
+    private void RegisterActive(GameObject enemy)
+    {
+        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+        if (health != null && !ActiveEnemies.Contains(health))
+        {
+            ActiveEnemies.Add(health);
+        }
+    }
+
+    private void UnregisterActive(GameObject enemy)
+    {
+        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+        if (health != null)
+        {
+            ActiveEnemies.Remove(health);
+        }
+    }
+
     void Awake()
     {
         Instance = this;
@@ -56,7 +80,8 @@ public class EnemyPool : MonoBehaviour
         if (pools[key].Count > 0)
         {
             GameObject enemy = pools[key].Dequeue(); // Tira da fila
-            
+
+            RegisterActive(enemy);
             return enemy;
         }
         else
@@ -66,6 +91,7 @@ public class EnemyPool : MonoBehaviour
             enemy.name = key; // IMPORTANTE: Define o nome da instância!
 
             enemy.SetActive(false);
+            RegisterActive(enemy);
             return enemy;
         }
     }
@@ -79,6 +105,7 @@ public class EnemyPool : MonoBehaviour
 
         if (pools.ContainsKey(key))
         {
+            UnregisterActive(enemy);
             enemy.SetActive(false); // Desativa-o
             pools[key].Enqueue(enemy); // Põe-no de volta na fila
         }
