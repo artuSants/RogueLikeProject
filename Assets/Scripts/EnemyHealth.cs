@@ -146,6 +146,9 @@ public class EnemyHealth : MonoBehaviour
         if (LevelSystem.Instance != null)
             LevelSystem.Instance.GainExp(stats.expOnDeath);
 
+        // 5.5 Registra a kill nas estatísticas persistentes (meta-progressão)
+        MetaProgression.RecordKill();
+
         // 6. ESPERA A ANIMAÇÃO
         yield return new WaitForSeconds(deathAnimationDuration);
 

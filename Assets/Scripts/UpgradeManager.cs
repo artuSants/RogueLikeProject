@@ -208,7 +208,6 @@ public class UpgradeManager : MonoBehaviour
     /// </summary>
     private void ApplyUpgrade(UpgradeType type)
     {
-        Debug.Log("Aplicando Melhoria: " + type.ToString());
 
         switch (type)
         {

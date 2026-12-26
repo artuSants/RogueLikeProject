@@ -68,7 +68,6 @@ public class CharacterAnimation : MonoBehaviour
         if (animator)
         {
             animator.SetBool(deadParam, true);
-            Debug.Log($"CharacterAnimation: PlayDeath called on {gameObject.name}");
 
             // Desativa (zera) o peso das camadas superiores para evitar que
             // a layer de mira/upper body sobreponha ou entre em loop durante a morte.

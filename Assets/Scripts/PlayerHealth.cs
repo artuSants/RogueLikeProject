@@ -27,7 +27,6 @@ public class PlayerHealth : MonoBehaviour
     {
         if (isDead) return;
 
-        Debug.Log($"PlayerHealth.TakeDamage called with {amount}");
         StatsManager.Instance.currentHealth -= amount;
         healthBar.UpdateHealthBar(StatsManager.Instance.currentHealth, StatsManager.Instance.maxHealth);
         if (StatsManager.Instance.currentHealth <= 0)

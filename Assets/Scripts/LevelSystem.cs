@@ -53,7 +53,6 @@ public class LevelSystem : MonoBehaviour
     {
         // Adiciona a EXP
         currentExp += amount * expGainMultiplier;
-        Debug.Log($"Ganhou {amount} EXP. Total: {currentExp} / {expToNextLevel}");
 
         // --- A Lógica de Level Up ---
         // Usamos 'while' em vez de 'if' caso o jogador
@@ -84,7 +83,6 @@ public class LevelSystem : MonoBehaviour
         expToNextLevel = expToNextLevel * expMultiplier; // Ou: expToNextLevel *= expMultiplier;
 
         // Feedback
-        Debug.Log($"LEVEL UP! Nível atual: {level}. Próximo nível em {expToNextLevel} EXP.");
 
         // (Opcional) Chame aqui sua lógica de "escolher upgrade"
         UpgradeManager.Instance.ShowUpgradeScreen();
