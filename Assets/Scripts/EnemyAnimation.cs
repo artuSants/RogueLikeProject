@@ -26,7 +26,6 @@ public class EnemyAnimation : MonoBehaviour
         if (animator)
         {
             animator.SetBool(deadParam, true);
-            Debug.Log($"EnemyAnimation: PlayDeath called on {gameObject.name}");
         }
         else
         {

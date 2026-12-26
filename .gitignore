@@ -74,3 +74,5 @@ crashlytics-build.properties
 /[Bb]uilds/
 *.zip
 *.exe
+# Plastic SCM (Unity Version Control) — config local, não versionar
+/.plastic/

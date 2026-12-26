@@ -117,7 +117,6 @@ public class BulletPool : MonoBehaviour
             totalCreated++;
         }
 
-        Debug.Log($"BulletPool: expanded pool by {expandBy}. totalCreated={totalCreated} poolCount={pool.Count}");
 
         // Now dequeue one and return
         GameObject bullet2 = pool.Dequeue();
