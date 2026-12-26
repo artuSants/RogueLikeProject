@@ -33,6 +33,15 @@ public class ShootController : MonoBehaviour
     [Tooltip("Meters of distance hysteresis required before switching target. New target must be this much closer to replace current.")]
     public float aimHysteresis = 0.5f;
 
+    [Header("Performance")]
+    [Tooltip("Intervalo (s) entre buscas de novo alvo. Buscar todo frame era desperdício: o alvo atual continua sendo validado todo frame (morte/alcance), só a BUSCA é espaçada.")]
+    public float targetScanInterval = 0.15f;
+    private float targetScanTimer = 0f;
+
+    // EnemyHealth do alvo atual, cacheado na hora da troca de alvo
+    // (antes era GetComponent todo frame só para checar se morreu).
+    private EnemyHealth nearestEnemyHealth;
+
     void Start()
     {
         characterAnimation = GetComponent<CharacterAnimation>();
@@ -73,25 +82,33 @@ public class ShootController : MonoBehaviour
         if (nearestEnemy != null)
         {
             // If the target died, immediately lose the target so we stop aiming
-            EnemyHealth curHealth = nearestEnemy.GetComponent<EnemyHealth>();
-            if (curHealth != null && curHealth.isDead)
+            if (nearestEnemyHealth != null && nearestEnemyHealth.isDead)
             {
                 nearestEnemy = null;
+                nearestEnemyHealth = null;
             }
             else
             {
                 float distToCurrent = Vector3.Distance(transform.position, nearestEnemy.transform.position);
-                float loseRange = StatsManager.Instance.atkRange + 1.0f; 
+                float loseRange = StatsManager.Instance.atkRange + 1.0f;
 
-                if (!nearestEnemy.activeInHierarchy || distToCurrent > loseRange) 
+                if (!nearestEnemy.activeInHierarchy || distToCurrent > loseRange)
                 {
                     nearestEnemy = null; // Perde o alvo
+                    nearestEnemyHealth = null;
                 }
             }
         }
-        
-        // --- ENCONTRAR NOVO ALVO ---
-        UpdateNearestEnemy();
+
+        // --- ENCONTRAR NOVO ALVO (COM THROTTLE) ---
+        // A busca completa só roda a cada targetScanInterval segundos,
+        // ou imediatamente quando estamos sem alvo.
+        targetScanTimer -= Time.deltaTime;
+        if (targetScanTimer <= 0f || nearestEnemy == null)
+        {
+            targetScanTimer = targetScanInterval;
+            UpdateNearestEnemy();
+        }
 
         // --- LÓGICA DE ANIMAÇÃO (LIGAR/DESLIGAR MIRA) ---
         // Only show the aiming pose when the target is actually inside the attack range.
@@ -147,48 +164,56 @@ public class ShootController : MonoBehaviour
     }// Esta é a função que você começou a escrever, mas otimizada
     void UpdateNearestEnemy()
     {
-        GameObject[] allObj = GameObject.FindGameObjectsWithTag("Enemy");
+        // Consulta a lista de inimigos em campo mantida pelo EnemyPool.
+        // Antes: FindGameObjectsWithTag("Enemy") + GetComponent por inimigo,
+        // a cada frame — alocava um array novo e varria a cena inteira.
+        if (EnemyPool.Instance == null) return;
+        var active = EnemyPool.Instance.ActiveEnemies;
 
-        float nearestDistance = Mathf.Infinity;
-        GameObject tempNearest = null;
+        Vector3 myPos = transform.position;
+        float nearestSqr = Mathf.Infinity;
+        EnemyHealth tempNearest = null;
 
-        foreach (GameObject enemy in allObj)
+        for (int i = 0; i < active.Count; i++)
         {
-            // --- ADICIONAMOS ESTA CHECAGEM ---
-            // Tenta pegar o script de vida do inimigo
-            EnemyHealth health = enemy.GetComponent<EnemyHealth>();
-            
-            // Se o inimigo não tiver vida, ou JÁ ESTIVER MORTO, pule para o próximo
-            if (health == null || health.isDead)
+            EnemyHealth health = active[i];
+
+            // Ignora morto ou devolvido ao pool
+            if (health == null || health.isDead || !health.gameObject.activeInHierarchy)
             {
-                continue; // Ignora este inimigo
+                continue;
             }
-            // ------------------------------------
 
-            float distance = Vector3.Distance(transform.position, enemy.transform.position);
+            // sqrMagnitude evita a raiz quadrada do Vector3.Distance por inimigo
+            float sqr = (health.transform.position - myPos).sqrMagnitude;
 
-            if (distance < nearestDistance)
+            if (sqr < nearestSqr)
             {
-                nearestDistance = distance;
-                tempNearest = enemy;
+                nearestSqr = sqr;
+                tempNearest = health;
             }
         }
 
+        float atkRange = StatsManager.Instance.atkRange;
+
         // Range and aim-lock logic
-        if (tempNearest != null && nearestDistance <= StatsManager.Instance.atkRange)
+        if (tempNearest != null && nearestSqr <= atkRange * atkRange)
         {
             if (nearestEnemy == null)
             {
-                nearestEnemy = tempNearest;
+                nearestEnemy = tempNearest.gameObject;
+                nearestEnemyHealth = tempNearest;
                 aimLockTimer = aimLockDuration;
             }
-            else if (nearestEnemy != tempNearest)
+            else if (nearestEnemyHealth != tempNearest)
             {
                 // apply hysteresis: only switch if the new target is significantly closer
-                float currentDistance = Vector3.Distance(transform.position, nearestEnemy.transform.position);
+                float currentDistance = Vector3.Distance(myPos, nearestEnemy.transform.position);
+                float nearestDistance = Mathf.Sqrt(nearestSqr);
                 if (aimLockTimer <= 0f && nearestDistance < currentDistance - aimHysteresis)
                 {
-                    nearestEnemy = tempNearest;
+                    nearestEnemy = tempNearest.gameObject;
+                    nearestEnemyHealth = tempNearest;
                     aimLockTimer = aimLockDuration;
                 }
                 // else keep current target until lock expires or candidate is clearly better
@@ -198,6 +223,7 @@ public class ShootController : MonoBehaviour
         else
         {
             nearestEnemy = null;
+            nearestEnemyHealth = null;
             aimLockTimer = 0f;
         }
     }

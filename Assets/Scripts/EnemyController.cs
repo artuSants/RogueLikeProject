@@ -11,7 +11,12 @@ public class EnemyController : MonoBehaviour
     private float effectiveDamage;
 
     [Header("Rotação")]
-    public float rotationSpeed = 10f; 
+    public float rotationSpeed = 10f;
+
+    [Header("Performance")]
+    [Tooltip("Intervalo (s) entre atualizações de destino/velocidade do NavMeshAgent. SetDestination todo frame, com dezenas de agentes, é um dos maiores custos de CPU.")]
+    public float pathUpdateInterval = 0.25f;
+    private float pathUpdateTimer = 0f;
 
     void Awake()
     {
@@ -29,6 +34,10 @@ public class EnemyController : MonoBehaviour
 
     void OnEnable()
     {
+        // Desloca a fase do throttle de cada zumbi para os recálculos
+        // não acontecerem todos no mesmo frame.
+        pathUpdateTimer = Random.Range(0f, pathUpdateInterval);
+
         if (stats != null)
         {
             // 1. Cálculo de Velocidade (Já existia, só adaptei para o novo formato simplificado)
@@ -87,22 +96,26 @@ public class EnemyController : MonoBehaviour
     {
         if (target == null || navMeshAgent == null || stats == null || !navMeshAgent.enabled) return;
 
-        // --- NOVA LÓGICA DE VELOCIDADE ---
-        
-        // 1. Pega o multiplicador global baseado no tempo (do StatsManager)
-        float globalMultiplier = 1f;
-        if (StatsManager.Instance != null)
+        // --- DESTINO E VELOCIDADE (COM THROTTLE) ---
+        // SetDestination dispara um cálculo de caminho (pathfinding). Fazer isso
+        // todo frame para cada zumbi era um custo enorme com a horda cheia.
+        // Agora cada agente só recalcula a cada pathUpdateInterval segundos,
+        // com um deslocamento aleatório inicial para não sincronizar a horda.
+        pathUpdateTimer -= Time.deltaTime;
+        if (pathUpdateTimer <= 0f)
         {
-            globalMultiplier = StatsManager.Instance.GetEnemySpeedMultiplier();
+            pathUpdateTimer = pathUpdateInterval;
+
+            float globalMultiplier = 1f;
+            if (StatsManager.Instance != null)
+            {
+                globalMultiplier = StatsManager.Instance.GetEnemySpeedMultiplier();
+            }
+
+            // Não existe aceleração local. A velocidade é definida pelo relógio do jogo.
+            navMeshAgent.speed = stats.baseMoveSpeed * globalMultiplier;
+            navMeshAgent.SetDestination(target.position);
         }
-
-        // 2. Calcula a velocidade atual (Base * Tempo)
-        // Não existe mais aceleração local. A velocidade é definida pelo relógio do jogo.
-        float finalSpeed = stats.baseMoveSpeed * globalMultiplier;
-
-        // 3. Aplica ao Agente
-        navMeshAgent.speed = finalSpeed;
-        navMeshAgent.SetDestination(target.position);
 
         // --- LÓGICA DE ROTAÇÃO (Mantida igual) ---
         Vector3 directionToTarget = target.position - transform.position;

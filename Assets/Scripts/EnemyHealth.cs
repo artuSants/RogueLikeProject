@@ -26,6 +26,7 @@ public class EnemyHealth : MonoBehaviour
     private Rigidbody rb;
     private CapsuleCollider col;
     private EnemyController enemyController;
+    private UnityEngine.AI.NavMeshAgent navAgent;
 
     private void Awake()
     {
@@ -40,6 +41,7 @@ public class EnemyHealth : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         col = GetComponent<CapsuleCollider>();
         enemyController = GetComponent<EnemyController>();
+        navAgent = GetComponent<UnityEngine.AI.NavMeshAgent>();
     }
 
     // OnEnable é chamado TODA VEZ que o zumbi sai do Pool
@@ -118,12 +120,11 @@ public class EnemyHealth : MonoBehaviour
         }
 
         // 3.5 Para o NavMeshAgent se existir (impede que o Agent continue movendo o transform)
-        var agent = GetComponent<UnityEngine.AI.NavMeshAgent>();
-        if (agent != null)
+        if (navAgent != null)
         {
-            agent.isStopped = true;
-            agent.ResetPath();
-            agent.enabled = false;
+            navAgent.isStopped = true;
+            navAgent.ResetPath();
+            navAgent.enabled = false;
         }
         if (deathSound != null)
         {
